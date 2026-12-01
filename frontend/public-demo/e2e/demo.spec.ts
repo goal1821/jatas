@@ -5,7 +5,12 @@ test("public demo supports new records, application progress and persistent insi
 }) => {
   const base = process.env.PAGES_BASE_PATH || "/jatas";
   const label = `Public QA ${Date.now()}`;
-  await page.goto(`${base}/candidates/`);
+  await page.goto(`${base}/`);
+  await expect(
+    page.getByRole("heading", { name: "Your search, at a glance", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Opening demo…", { exact: true })).toHaveCount(0);
+  await page.getByRole("link", { name: "Candidates", exact: true }).click();
   await page
     .getByRole("button", { name: "Add candidate", exact: true })
     .click();
