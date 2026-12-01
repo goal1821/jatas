@@ -1,0 +1,138 @@
+# JATAS
+
+Job Application Tracking and Analytics System 是一个以 PostgreSQL 为中心的全栈求职申请管理系统，支持候选人、公司、职位、申请、面试、Offer 和仪表盘分析。
+
+前端使用 Next.js、React、TypeScript、Tailwind CSS 和 Recharts。后端使用 FastAPI、Pydantic、SQLAlchemy 与 Psycopg。数据库版本为 PostgreSQL 17，迁移由 Alembic 管理。
+
+## 快速运行
+
+安装 Docker Desktop 和 Docker Compose，启动 Docker 后，在仓库根目录执行。
+
+```bash
+cp .env.example .env
+docker compose build
+docker compose up -d db
+docker compose run --rm migrate
+docker compose run --rm seed --profile demo --seed 42
+docker compose up -d api web
+```
+
+页面入口为 [本机应用](http://127.0.0.1:3000)，后端文档为 [Swagger UI](http://127.0.0.1:8000/docs)。首次运行导入 3 位候选人、12 家公司、60 个职位和 120 份合成申请。页面上方切换候选人，侧栏进入各管理页面。
+
+系统用于可信本机环境，Compose 将网页和 API 端口绑定到回环地址。数据库默认通过 Compose 内部网络访问。数据库凭据在 `.env` 中配置，示例凭据用于本地开发。
+
+日常重启执行 `docker compose up -d api web`，数据保存在 `pgdata` 卷。种子脚本会验证已存在数据，相同且完整的数据集可以重复调用，修改过的数据集会要求使用空数据库。
+
+## 使用流程
+
+1. 在 Candidates 建立候选人，在 Companies 和 Job listings 维护公司与岗位。
+2. 在 Applications 点击 New application，搜索职位并建立 Draft。
+3. 进入申请详情，通过 Update status 记录投递或阶段进展。
+4. 添加多轮面试或 Offer，系统同时维护当前状态和历史记录。
+5. 在 Overview 查看当前状态、历史阶段覆盖、转化率、投递趋势和已完成阶段耗时。
+
+Application 与 Candidate、Job 的组合唯一。Offer、Rejected、Withdrawn 为申请终态。Offer 的接受、拒绝或过期在 Offer 详情记录。删除面试和 Offer 详情保留阶段历史，删除申请会级联删除该申请的子记录。
+
+## 仓库结构
+
+| 路径 | 内容 |
+|---|---|
+| `backend/app/models` | 八张表的 ORM 模型、约束和状态表 |
+| `backend/alembic` | 固定 schema 与优化索引迁移 |
+| `backend/app/schemas` | 请求、响应和筛选模型 |
+| `backend/app/services` | CRUD、事务、行锁、版本检查及仪表盘组装 |
+| `backend/app/queries` | API 和性能实验共享的分析 SQL |
+| `backend/scripts` | 数据、验证、建库、实验、负载和图表入口 |
+| `backend/tests` | 真实 PostgreSQL 集成测试 |
+| `frontend/src` | 页面、交互组件、图表和生成的 API 类型 |
+| `frontend/e2e` | 桌面及移动视口的完整操作流程 |
+| `database/schema.sql` | 从已迁移 PostgreSQL 导出的 schema |
+| `evaluation` | 数据 manifest、原始 CSV、执行计划及图表 |
+| `docs` | 需求、技术设计与验收记录 |
+
+根目录的银行系统练习文件与 JATAS 的 `database/` 分别保存。
+
+实现与检查结果见 [验收记录](docs/verification.md)，实测数据见 [性能评估](evaluation/README.md)。
+
+## 测试
+
+先建立独立测试数据库，然后运行测试。
+
+```bash
+docker compose run --rm api python -m scripts.manage_database --database test --create --migrate
+docker compose run --rm api pytest -q
+docker compose run --rm web npm run typecheck
+docker compose run --rm web npm run build
+docker compose run --rm web npm run test:e2e
+docker compose run --rm api python -m scripts.validate_data --database runtime
+```
+
+Playwright 使用运行中的 web 和 api，创建独立候选人和岗位验证生命周期，结束后清理本次创建的记录。测试镜像已包含 Chromium。PostgreSQL 测试每例清理 `jatas_test`，测试连接串必须指向该数据库。
+
+黄金样例可在测试库重建后导入。
+
+```bash
+docker compose run --rm api python -m scripts.manage_database --database test --recreate --migrate --confirm-database jatas_test
+docker compose run --rm api python -m scripts.seed --database test --profile golden
+```
+
+黄金样例包含 8 份申请和 25 条历史，状态分布为 `1,1,1,1,2,1,1`，面试率 3/7，Offer 率 2/7，面试到 Offer 转化率 1/3，四种已完成阶段的平均时长均为 24 小时。
+
+## 数据和性能实验
+
+在独立实验数据库中准备指定规模的数据，启动对应 API。
+
+```bash
+docker compose run --rm api python -m scripts.manage_database --database benchmark --create --migrate
+docker compose run --rm api python -m scripts.seed --database benchmark --profile benchmark --applications 10000 --seed 42
+docker compose --profile evaluation up -d api-benchmark
+docker compose run --rm api python -m scripts.benchmark --database benchmark --query all --compare-indexes
+docker compose run --rm api python -m scripts.load_test --database benchmark --concurrency 10 --duration 60
+docker compose run --rm api python -m scripts.plot_results
+```
+
+改用 100000、1000000 规模前，先显式重建实验库。
+
+```bash
+docker compose run --rm api python -m scripts.manage_database --database benchmark --recreate --migrate --confirm-database jatas_benchmark
+```
+
+SQL 实验默认预热 5 次、测量 30 次，保留主键、唯一约束和固定支持索引，对比三项查询索引。实验结束恢复原索引配置。CSV 记录完整结果抓取的客户端往返时间，执行计划另存数据库节点与缓冲信息。负载测试默认预热 5 秒、持续 60 秒，p50、p95 针对成功响应，失败数独立报告。
+
+`evaluation/manifests` 记录种子、时间范围、各表规模、数据摘要及环境，`raw` 保存逐次结果，`plans` 保存 EXPLAIN JSON，`figures` 保存由 CSV 生成的图。数据库 reset 仅接受测试或实验数据库名及匹配的确认参数。
+
+## 本地开发
+
+需要 Python 3.12、uv、Node.js 22 和 Docker。通过附加 Compose 文件将数据库端口映射到本机 55432。
+
+```bash
+docker compose -f compose.yaml -f compose.local.yaml up -d db
+cd backend
+uv sync --frozen
+export DATABASE_URL=postgresql+psycopg://jatas:jatas_local@127.0.0.1:55432/jatas
+uv run alembic upgrade head
+uv run python -m scripts.seed --profile demo
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+在另一终端运行前端。
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+本地测试将 TEST_DATABASE_URL 设为回环地址 55432 的 jatas_test，实验同理配置 BENCHMARK_DATABASE_URL 与 BENCHMARK_API_URL。前端默认将 API 转发到 127.0.0.1:8000。修改 API 后，从 backend 导出 OpenAPI 并重新生成类型。
+
+```bash
+uv run python -c 'import json; from pathlib import Path; from app.main import app; Path("../frontend/openapi.json").write_text(json.dumps(app.openapi(), indent=2))'
+cd ../frontend
+npm run generate:api
+```
+
+## 故障定位
+
+通过 `docker compose logs api`、`docker compose logs web` 和 `docker compose ps` 查看状态。ready 检查确认数据库连接与迁移版本，API 错误携带 request_id，便于关联服务端日志。409 版本冲突可在表单内加载最新值并检查输入后再次保存。
+
+性能结果受硬件、Docker 配额、缓存和并发影响，报告需同时引用原始数据与环境记录。最终提交还需按课程要求上传仓库、录制 5–8 分钟视频，并在 `XXXX-report.pdf` 中填写交付链接。
