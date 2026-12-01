@@ -10,6 +10,7 @@ test("public demo supports new records, application progress and persistent insi
     page.getByRole("heading", { name: "Your search, at a glance", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("Opening demo…", { exact: true })).toHaveCount(0);
+  await expect(page).toHaveURL(/candidate_id=\d+/);
   await page.getByRole("link", { name: "Candidates", exact: true }).click();
   await page
     .getByRole("button", { name: "Add candidate", exact: true })
@@ -19,9 +20,14 @@ test("public demo supports new records, application progress and persistent insi
     .getByLabel("Email", { exact: true })
     .fill(`public-${Date.now()}@example.com`);
   await page.getByRole("button", { name: "Save", exact: true }).click();
-  await page
-    .getByLabel("Current candidate", { exact: true })
-    .selectOption({ label });
+  const currentCandidate = page.getByLabel("Current candidate", { exact: true });
+  const candidateId = await currentCandidate
+    .getByRole("option", { name: label, exact: true })
+    .getAttribute("value");
+  expect(candidateId).toBeTruthy();
+  await currentCandidate.selectOption({ label });
+  await expect(page).toHaveURL(new RegExp(`candidate_id=${candidateId}(?:&|$)`));
+  await expect(currentCandidate).toHaveValue(candidateId!);
   await page.getByRole("link", { name: "Applications", exact: true }).click();
   await page
     .getByRole("button", { name: "New application", exact: true })
