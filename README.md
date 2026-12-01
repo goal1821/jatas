@@ -2,6 +2,10 @@
 
 Job Application Tracking and Analytics System 是一个以 PostgreSQL 为中心的全栈求职申请管理系统，支持候选人、公司、职位、申请、面试、Offer 和仪表盘分析。
 
+公开访问入口为 [在线交互演示](https://goal1821.github.io/jatas/)，项目源码见 [GitHub 仓库](https://github.com/goal1821/jatas)。
+
+在线演示使用合成数据，修改保存在当前浏览器，每位访问者可独立体验新建、状态流转、面试、Offer 和分析。顶部提供 Reset demo。完整 PostgreSQL 版本按下文 Docker 步骤运行。
+
 前端使用 Next.js、React、TypeScript、Tailwind CSS 和 Recharts。后端使用 FastAPI、Pydantic、SQLAlchemy 与 Psycopg。数据库版本为 PostgreSQL 17，迁移由 Alembic 管理。
 
 ## 快速运行
@@ -122,6 +126,14 @@ cd frontend
 npm ci
 npm run dev
 ```
+
+公开演示复用同一套页面和组件，`public-demo` 提供静态路由，`src/lib/demo.ts` 提供浏览器内数据操作。构建 GitHub Pages 文件使用以下命令。
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/jatas npm run build:pages
+```
+
+输出在 `frontend/public-demo/out`，部署到 `gh-pages` 分支根目录并包含 `.nojekyll`。GitHub 仓库 Settings → Pages 的发布源为该分支。在线演示详情使用 `/application/?id=...`，完整版本继续支持 `/applications/{id}`。
 
 本地测试将 TEST_DATABASE_URL 设为回环地址 55432 的 jatas_test，实验同理配置 BENCHMARK_DATABASE_URL 与 BENCHMARK_API_URL。前端默认将 API 转发到 127.0.0.1:8000。修改 API 后，从 backend 导出 OpenAPI 并重新生成类型。
 

@@ -1,0 +1,12 @@
+flowchart LR
+    Browser[浏览器] --> Web[Next.js 前端]
+    Web -->|同源 API 转发| API[FastAPI 路由与请求校验]
+    API --> Service[业务服务与事务]
+    Service --> ORM[SQLAlchemy 数据访问]
+    Service --> Analytics[参数化分析 SQL]
+    ORM --> DB[(PostgreSQL)]
+    Analytics --> DB
+    Migration[Alembic 迁移] --> DB
+    Seed[确定性数据生成器] --> DB
+    Bench[基准与负载脚本] --> API
+    Bench --> DB

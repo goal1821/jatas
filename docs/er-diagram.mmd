@@ -1,0 +1,47 @@
+erDiagram
+    COMPANY ||--o{ JOB_LISTING : publishes
+    CANDIDATE ||--o{ APPLICATION : submits
+    JOB_LISTING ||--o{ APPLICATION : receives
+    APPLICATION ||--o{ INTERVIEW : schedules
+    APPLICATION ||--o| OFFER : receives
+    APPLICATION ||--|{ APPLICATION_STATUS_HISTORY : records
+
+    COMPANY {
+        bigint id PK
+        varchar name
+    }
+    JOB_LISTING {
+        bigint id PK
+        bigint company_id FK
+        varchar title
+    }
+    CANDIDATE {
+        bigint id PK
+        varchar email UK
+    }
+    APPLICATION {
+        bigint id PK
+        bigint candidate_id FK
+        bigint job_id FK
+        varchar status
+        timestamptz applied_at
+    }
+    INTERVIEW {
+        bigint id PK
+        bigint application_id FK
+        integer round_no
+        timestamptz scheduled_at
+    }
+    OFFER {
+        bigint id PK
+        bigint application_id FK,UK
+        numeric amount
+    }
+    APPLICATION_STATUS_HISTORY {
+        bigint id PK
+        bigint application_id FK
+        integer sequence_no
+        varchar from_status
+        varchar to_status
+        timestamptz occurred_at
+    }

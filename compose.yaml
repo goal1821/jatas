@@ -1,0 +1,65 @@
+name: jatas
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  volumes:
+    - ./evaluation:/evaluation
+services:
+  db:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-jatas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jatas_local}
+      POSTGRES_DB: ${POSTGRES_DB:-jatas}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *backend
+    command: [alembic, upgrade, head]
+    depends_on:
+      db:
+        condition: service_healthy
+  seed:
+    <<: *backend
+    entrypoint: [python, -m, scripts.seed]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/ready')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8000}
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      PLAYWRIGHT_BASE_URL: http://web:3000
+    depends_on:
+      api:
+        condition: service_healthy
+  api-benchmark:
+    <<: *backend
+    profiles: [evaluation]
+    environment:
+      DATABASE_URL: ${BENCHMARK_DATABASE_URL:-postgresql+psycopg://jatas:jatas_local@db:5432/jatas_benchmark}
+    ports: ["127.0.0.1:8001:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:

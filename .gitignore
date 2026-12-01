@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.next/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
+.cache/
+.local/
+evaluation/raw/*.log
+.ruff_cache/
+out/

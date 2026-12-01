@@ -1,0 +1,6361 @@
+{
+  "reference_date": "2026-12-01",
+  "tables": {
+    "candidates": [
+      {
+        "id": "1",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "full_name": "Alex Morgan",
+        "email": "candidate1@example.com",
+        "undergraduate_major": "Computer Science"
+      },
+      {
+        "id": "2",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "full_name": "Jamie Chan",
+        "email": "candidate2@example.com",
+        "undergraduate_major": "Computer Science"
+      },
+      {
+        "id": "3",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "full_name": "Taylor Lee",
+        "email": "candidate3@example.com",
+        "undergraduate_major": "Computer Science"
+      }
+    ],
+    "companies": [
+      {
+        "id": "1",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Northstar Labs",
+        "industry": "Finance",
+        "website": "https://company-1.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "2",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Harbour Technologies",
+        "industry": "Consulting",
+        "website": "https://company-2.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "3",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Meridian Analytics",
+        "industry": "Technology",
+        "website": "https://company-3.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "4",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Atlas Finance",
+        "industry": "Finance",
+        "website": "https://company-4.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "5",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Northstar Labs 5",
+        "industry": "Consulting",
+        "website": "https://company-5.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "6",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Harbour Technologies 6",
+        "industry": "Technology",
+        "website": "https://company-6.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "7",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Meridian Analytics 7",
+        "industry": "Finance",
+        "website": "https://company-7.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "8",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Atlas Finance 8",
+        "industry": "Consulting",
+        "website": "https://company-8.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "9",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Northstar Labs 9",
+        "industry": "Technology",
+        "website": "https://company-9.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "10",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Harbour Technologies 10",
+        "industry": "Finance",
+        "website": "https://company-10.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "11",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Meridian Analytics 11",
+        "industry": "Consulting",
+        "website": "https://company-11.example.com",
+        "location": "Hong Kong"
+      },
+      {
+        "id": "12",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "name": "Atlas Finance 12",
+        "industry": "Technology",
+        "website": "https://company-12.example.com",
+        "location": "Hong Kong"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "1",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "1",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/1",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "2",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "2",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/2",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "3",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "3",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/3",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "4",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "4",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/4",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "5",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "5",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/5",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "6",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "6",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/6",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "7",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "7",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/7",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "8",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "8",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/8",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "9",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "9",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/9",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "10",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "10",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/10",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "11",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "11",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/11",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "12",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "12",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/12",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "13",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "1",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/13",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "14",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "2",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/14",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "15",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "3",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/15",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "16",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "4",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/16",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "17",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "5",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/17",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "18",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "6",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/18",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "19",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "7",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/19",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "20",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "8",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/20",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "21",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "9",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/21",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "22",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "10",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/22",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "23",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "11",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/23",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "24",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "12",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/24",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "25",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "1",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/25",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "26",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "2",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/26",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "27",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "3",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/27",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "28",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "4",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/28",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "29",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "5",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/29",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "30",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "6",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/30",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "31",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "7",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/31",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "32",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "8",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/32",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "33",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "9",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/33",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "34",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "10",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/34",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "35",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "11",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/35",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "36",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "12",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/36",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "37",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "1",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/37",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "38",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "2",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/38",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "39",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "3",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/39",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "40",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "4",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/40",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "41",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "5",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/41",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "42",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "6",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/42",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "43",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "7",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/43",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "44",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "8",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/44",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "45",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "9",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/45",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "46",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "10",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/46",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "47",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "11",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/47",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "48",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "12",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/48",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "49",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "1",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/49",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "50",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "2",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/50",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "51",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "3",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/51",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "52",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "4",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/52",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "53",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "5",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/53",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "54",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "6",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/54",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "55",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "7",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/55",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "56",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "8",
+        "title": "Data Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/56",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "57",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "9",
+        "title": "Software Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/57",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "58",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "10",
+        "title": "Product Analyst",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/58",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "59",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "11",
+        "title": "Database Engineer",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/59",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      },
+      {
+        "id": "60",
+        "created_at": "2026-09-01 00:00:00+00:00",
+        "updated_at": "2026-09-01 00:00:00+00:00",
+        "version": 1,
+        "company_id": "12",
+        "title": "Graduate Consultant",
+        "location": "Hong Kong",
+        "employment_type": "FullTime",
+        "source_url": "https://jobs.example.com/60",
+        "description": "Synthetic job listing for the public JATAS demo.",
+        "deadline": null
+      }
+    ],
+    "applications": [
+      {
+        "id": "1",
+        "created_at": "2026-11-11 23:56:16+00:00",
+        "updated_at": "2026-11-12 23:56:16+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "41",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-12 23:56:16+00:00"
+      },
+      {
+        "id": "2",
+        "created_at": "2026-09-14 13:08:48+00:00",
+        "updated_at": "2026-09-15 13:08:48+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "18",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-15 13:08:48+00:00"
+      },
+      {
+        "id": "3",
+        "created_at": "2026-11-11 21:52:51+00:00",
+        "updated_at": "2026-11-12 21:52:51+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "48",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-12 21:52:51+00:00"
+      },
+      {
+        "id": "4",
+        "created_at": "2026-10-28 07:56:50+00:00",
+        "updated_at": "2026-10-31 07:56:50+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "58",
+        "status": "Interview",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-29 07:56:50+00:00"
+      },
+      {
+        "id": "5",
+        "created_at": "2026-09-10 02:19:32+00:00",
+        "updated_at": "2026-09-10 02:19:32+00:00",
+        "version": 1,
+        "candidate_id": "1",
+        "job_id": "28",
+        "status": "Draft",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "6",
+        "created_at": "2026-10-29 10:48:19+00:00",
+        "updated_at": "2026-10-30 10:48:19+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "14",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-30 10:48:19+00:00"
+      },
+      {
+        "id": "7",
+        "created_at": "2026-11-09 12:26:47+00:00",
+        "updated_at": "2026-11-12 12:26:47+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "2",
+        "status": "Interview",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-10 12:26:47+00:00"
+      },
+      {
+        "id": "8",
+        "created_at": "2026-10-11 17:33:07+00:00",
+        "updated_at": "2026-10-15 17:33:07+00:00",
+        "version": 5,
+        "candidate_id": "1",
+        "job_id": "42",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-12 17:33:07+00:00"
+      },
+      {
+        "id": "9",
+        "created_at": "2026-09-28 00:13:52+00:00",
+        "updated_at": "2026-09-30 00:13:52+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "15",
+        "status": "Screening",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-29 00:13:52+00:00"
+      },
+      {
+        "id": "10",
+        "created_at": "2026-11-13 16:08:57+00:00",
+        "updated_at": "2026-11-16 16:08:57+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "52",
+        "status": "Rejected",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-14 16:08:57+00:00"
+      },
+      {
+        "id": "11",
+        "created_at": "2026-10-04 00:50:28+00:00",
+        "updated_at": "2026-10-08 00:50:28+00:00",
+        "version": 5,
+        "candidate_id": "1",
+        "job_id": "11",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-05 00:50:28+00:00"
+      },
+      {
+        "id": "12",
+        "created_at": "2026-11-14 03:04:12+00:00",
+        "updated_at": "2026-11-15 03:04:12+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "10",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-15 03:04:12+00:00"
+      },
+      {
+        "id": "13",
+        "created_at": "2026-09-10 09:21:55+00:00",
+        "updated_at": "2026-09-11 09:21:55+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "7",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-11 09:21:55+00:00"
+      },
+      {
+        "id": "14",
+        "created_at": "2026-09-26 16:22:41+00:00",
+        "updated_at": "2026-09-28 16:22:41+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "55",
+        "status": "Screening",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-27 16:22:41+00:00"
+      },
+      {
+        "id": "15",
+        "created_at": "2026-09-13 02:51:57+00:00",
+        "updated_at": "2026-09-15 02:51:57+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "47",
+        "status": "Screening",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-14 02:51:57+00:00"
+      },
+      {
+        "id": "16",
+        "created_at": "2026-11-20 12:39:10+00:00",
+        "updated_at": "2026-11-23 12:39:10+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "6",
+        "status": "Interview",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-21 12:39:10+00:00"
+      },
+      {
+        "id": "17",
+        "created_at": "2026-10-06 02:40:14+00:00",
+        "updated_at": "2026-10-08 02:40:14+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "40",
+        "status": "Withdrawn",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-07 02:40:14+00:00"
+      },
+      {
+        "id": "18",
+        "created_at": "2026-09-05 10:46:42+00:00",
+        "updated_at": "2026-09-09 10:46:42+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "13",
+        "status": "Offer",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-06 10:46:42+00:00"
+      },
+      {
+        "id": "19",
+        "created_at": "2026-09-08 17:55:43+00:00",
+        "updated_at": "2026-09-11 17:55:43+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "15",
+        "status": "Rejected",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-09 17:55:43+00:00"
+      },
+      {
+        "id": "20",
+        "created_at": "2026-09-27 23:43:31+00:00",
+        "updated_at": "2026-09-28 23:43:31+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "56",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-28 23:43:31+00:00"
+      },
+      {
+        "id": "21",
+        "created_at": "2026-09-16 19:00:41+00:00",
+        "updated_at": "2026-09-19 19:00:41+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "41",
+        "status": "Rejected",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-17 19:00:41+00:00"
+      },
+      {
+        "id": "22",
+        "created_at": "2026-09-26 22:06:12+00:00",
+        "updated_at": "2026-09-27 22:06:12+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "23",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-27 22:06:12+00:00"
+      },
+      {
+        "id": "23",
+        "created_at": "2026-09-07 22:22:47+00:00",
+        "updated_at": "2026-09-11 22:22:47+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "60",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-08 22:22:47+00:00"
+      },
+      {
+        "id": "24",
+        "created_at": "2026-11-10 18:59:18+00:00",
+        "updated_at": "2026-11-11 18:59:18+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "41",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-11 18:59:18+00:00"
+      },
+      {
+        "id": "25",
+        "created_at": "2026-11-02 03:18:27+00:00",
+        "updated_at": "2026-11-03 03:18:27+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "25",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-03 03:18:27+00:00"
+      },
+      {
+        "id": "26",
+        "created_at": "2026-10-02 11:38:00+00:00",
+        "updated_at": "2026-10-03 11:38:00+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "36",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-03 11:38:00+00:00"
+      },
+      {
+        "id": "27",
+        "created_at": "2026-09-21 11:37:32+00:00",
+        "updated_at": "2026-09-22 11:37:32+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "26",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-22 11:37:32+00:00"
+      },
+      {
+        "id": "28",
+        "created_at": "2026-09-21 15:27:20+00:00",
+        "updated_at": "2026-09-25 15:27:20+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "57",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-22 15:27:20+00:00"
+      },
+      {
+        "id": "29",
+        "created_at": "2026-11-02 09:57:12+00:00",
+        "updated_at": "2026-11-04 09:57:12+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "32",
+        "status": "Screening",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-03 09:57:12+00:00"
+      },
+      {
+        "id": "30",
+        "created_at": "2026-09-24 22:41:01+00:00",
+        "updated_at": "2026-09-25 22:41:01+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "10",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-25 22:41:01+00:00"
+      },
+      {
+        "id": "31",
+        "created_at": "2026-10-12 14:19:23+00:00",
+        "updated_at": "2026-10-16 14:19:23+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "17",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-13 14:19:23+00:00"
+      },
+      {
+        "id": "32",
+        "created_at": "2026-09-14 10:20:10+00:00",
+        "updated_at": "2026-09-16 10:20:10+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "26",
+        "status": "Screening",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-15 10:20:10+00:00"
+      },
+      {
+        "id": "33",
+        "created_at": "2026-09-11 15:30:03+00:00",
+        "updated_at": "2026-09-11 15:30:03+00:00",
+        "version": 1,
+        "candidate_id": "1",
+        "job_id": "49",
+        "status": "Draft",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "34",
+        "created_at": "2026-10-28 21:44:01+00:00",
+        "updated_at": "2026-11-01 21:44:01+00:00",
+        "version": 5,
+        "candidate_id": "1",
+        "job_id": "51",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-29 21:44:01+00:00"
+      },
+      {
+        "id": "35",
+        "created_at": "2026-10-16 10:38:07+00:00",
+        "updated_at": "2026-10-18 10:38:07+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "25",
+        "status": "Screening",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-17 10:38:07+00:00"
+      },
+      {
+        "id": "36",
+        "created_at": "2026-11-06 01:10:30+00:00",
+        "updated_at": "2026-11-08 01:10:30+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "56",
+        "status": "Withdrawn",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-07 01:10:30+00:00"
+      },
+      {
+        "id": "37",
+        "created_at": "2026-10-23 03:13:53+00:00",
+        "updated_at": "2026-10-27 03:13:53+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "8",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-24 03:13:53+00:00"
+      },
+      {
+        "id": "38",
+        "created_at": "2026-09-11 19:56:07+00:00",
+        "updated_at": "2026-09-14 19:56:07+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "50",
+        "status": "Interview",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-12 19:56:07+00:00"
+      },
+      {
+        "id": "39",
+        "created_at": "2026-09-01 07:33:43+00:00",
+        "updated_at": "2026-09-02 07:33:43+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "28",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-02 07:33:43+00:00"
+      },
+      {
+        "id": "40",
+        "created_at": "2026-09-11 07:57:18+00:00",
+        "updated_at": "2026-09-12 07:57:18+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "49",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-12 07:57:18+00:00"
+      },
+      {
+        "id": "41",
+        "created_at": "2026-10-20 06:56:24+00:00",
+        "updated_at": "2026-10-23 06:56:24+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "20",
+        "status": "Rejected",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-21 06:56:24+00:00"
+      },
+      {
+        "id": "42",
+        "created_at": "2026-10-23 08:50:39+00:00",
+        "updated_at": "2026-10-26 08:50:39+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "24",
+        "status": "Rejected",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-24 08:50:39+00:00"
+      },
+      {
+        "id": "43",
+        "created_at": "2026-10-02 11:20:18+00:00",
+        "updated_at": "2026-10-02 11:20:18+00:00",
+        "version": 1,
+        "candidate_id": "3",
+        "job_id": "59",
+        "status": "Draft",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "44",
+        "created_at": "2026-10-06 05:48:23+00:00",
+        "updated_at": "2026-10-07 05:48:23+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "2",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-07 05:48:23+00:00"
+      },
+      {
+        "id": "45",
+        "created_at": "2026-11-25 05:54:38+00:00",
+        "updated_at": "2026-11-25 05:54:38+00:00",
+        "version": 1,
+        "candidate_id": "2",
+        "job_id": "16",
+        "status": "Draft",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "46",
+        "created_at": "2026-10-18 04:26:23+00:00",
+        "updated_at": "2026-10-19 04:26:23+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "6",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-19 04:26:23+00:00"
+      },
+      {
+        "id": "47",
+        "created_at": "2026-11-04 01:19:51+00:00",
+        "updated_at": "2026-11-05 01:19:51+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "50",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-05 01:19:51+00:00"
+      },
+      {
+        "id": "48",
+        "created_at": "2026-10-22 05:34:08+00:00",
+        "updated_at": "2026-10-23 05:34:08+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "36",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-23 05:34:08+00:00"
+      },
+      {
+        "id": "49",
+        "created_at": "2026-10-23 08:39:03+00:00",
+        "updated_at": "2026-10-25 08:39:03+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "28",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-24 08:39:03+00:00"
+      },
+      {
+        "id": "50",
+        "created_at": "2026-10-01 06:21:05+00:00",
+        "updated_at": "2026-10-02 06:21:05+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "45",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-02 06:21:05+00:00"
+      },
+      {
+        "id": "51",
+        "created_at": "2026-10-13 12:50:49+00:00",
+        "updated_at": "2026-10-16 12:50:49+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "43",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-14 12:50:49+00:00"
+      },
+      {
+        "id": "52",
+        "created_at": "2026-09-22 19:34:57+00:00",
+        "updated_at": "2026-09-23 19:34:57+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "29",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-23 19:34:57+00:00"
+      },
+      {
+        "id": "53",
+        "created_at": "2026-10-24 18:43:50+00:00",
+        "updated_at": "2026-10-24 18:43:50+00:00",
+        "version": 1,
+        "candidate_id": "1",
+        "job_id": "22",
+        "status": "Draft",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "54",
+        "created_at": "2026-09-07 21:25:33+00:00",
+        "updated_at": "2026-09-08 21:25:33+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "38",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-08 21:25:33+00:00"
+      },
+      {
+        "id": "55",
+        "created_at": "2026-09-28 00:53:56+00:00",
+        "updated_at": "2026-10-01 00:53:56+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "5",
+        "status": "Interview",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-29 00:53:56+00:00"
+      },
+      {
+        "id": "56",
+        "created_at": "2026-11-25 16:06:05+00:00",
+        "updated_at": "2026-11-26 16:06:05+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "35",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-26 16:06:05+00:00"
+      },
+      {
+        "id": "57",
+        "created_at": "2026-11-16 04:17:44+00:00",
+        "updated_at": "2026-11-18 04:17:44+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "37",
+        "status": "Screening",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-17 04:17:44+00:00"
+      },
+      {
+        "id": "58",
+        "created_at": "2026-09-10 03:47:42+00:00",
+        "updated_at": "2026-09-12 03:47:42+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "52",
+        "status": "Screening",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-11 03:47:42+00:00"
+      },
+      {
+        "id": "59",
+        "created_at": "2026-10-12 03:00:35+00:00",
+        "updated_at": "2026-10-14 03:00:35+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "43",
+        "status": "Screening",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-13 03:00:35+00:00"
+      },
+      {
+        "id": "60",
+        "created_at": "2026-09-06 06:13:40+00:00",
+        "updated_at": "2026-09-09 06:13:40+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "30",
+        "status": "Rejected",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-07 06:13:40+00:00"
+      },
+      {
+        "id": "61",
+        "created_at": "2026-09-10 13:19:48+00:00",
+        "updated_at": "2026-09-12 13:19:48+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "42",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-11 13:19:48+00:00"
+      },
+      {
+        "id": "62",
+        "created_at": "2026-11-17 17:30:56+00:00",
+        "updated_at": "2026-11-21 17:30:56+00:00",
+        "version": 5,
+        "candidate_id": "1",
+        "job_id": "26",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-18 17:30:56+00:00"
+      },
+      {
+        "id": "63",
+        "created_at": "2026-10-23 01:38:10+00:00",
+        "updated_at": "2026-10-24 01:38:10+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "16",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-24 01:38:10+00:00"
+      },
+      {
+        "id": "64",
+        "created_at": "2026-09-28 01:03:26+00:00",
+        "updated_at": "2026-09-30 01:03:26+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "9",
+        "status": "Screening",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-29 01:03:26+00:00"
+      },
+      {
+        "id": "65",
+        "created_at": "2026-11-23 02:32:50+00:00",
+        "updated_at": "2026-11-26 02:32:50+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "29",
+        "status": "Rejected",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-24 02:32:50+00:00"
+      },
+      {
+        "id": "66",
+        "created_at": "2026-10-23 11:39:40+00:00",
+        "updated_at": "2026-10-23 11:39:40+00:00",
+        "version": 1,
+        "candidate_id": "3",
+        "job_id": "7",
+        "status": "Draft",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "67",
+        "created_at": "2026-11-22 09:36:15+00:00",
+        "updated_at": "2026-11-24 09:36:15+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "6",
+        "status": "Withdrawn",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-23 09:36:15+00:00"
+      },
+      {
+        "id": "68",
+        "created_at": "2026-11-23 22:46:53+00:00",
+        "updated_at": "2026-11-26 22:46:53+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "32",
+        "status": "Interview",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-24 22:46:53+00:00"
+      },
+      {
+        "id": "69",
+        "created_at": "2026-10-07 19:04:16+00:00",
+        "updated_at": "2026-10-07 19:04:16+00:00",
+        "version": 1,
+        "candidate_id": "2",
+        "job_id": "58",
+        "status": "Draft",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "70",
+        "created_at": "2026-10-15 04:14:46+00:00",
+        "updated_at": "2026-10-18 04:14:46+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "60",
+        "status": "Rejected",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-16 04:14:46+00:00"
+      },
+      {
+        "id": "71",
+        "created_at": "2026-10-24 23:02:02+00:00",
+        "updated_at": "2026-10-26 23:02:02+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "47",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-25 23:02:02+00:00"
+      },
+      {
+        "id": "72",
+        "created_at": "2026-09-19 10:29:38+00:00",
+        "updated_at": "2026-09-22 10:29:38+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "46",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-20 10:29:38+00:00"
+      },
+      {
+        "id": "73",
+        "created_at": "2026-10-27 05:35:16+00:00",
+        "updated_at": "2026-10-29 05:35:16+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "14",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-28 05:35:16+00:00"
+      },
+      {
+        "id": "74",
+        "created_at": "2026-10-01 10:45:07+00:00",
+        "updated_at": "2026-10-01 10:45:07+00:00",
+        "version": 1,
+        "candidate_id": "3",
+        "job_id": "35",
+        "status": "Draft",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "75",
+        "created_at": "2026-10-19 19:43:34+00:00",
+        "updated_at": "2026-10-22 19:43:34+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "4",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-20 19:43:34+00:00"
+      },
+      {
+        "id": "76",
+        "created_at": "2026-10-20 07:19:34+00:00",
+        "updated_at": "2026-10-20 07:19:34+00:00",
+        "version": 1,
+        "candidate_id": "3",
+        "job_id": "11",
+        "status": "Draft",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "77",
+        "created_at": "2026-10-28 18:31:56+00:00",
+        "updated_at": "2026-10-29 18:31:56+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "55",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-29 18:31:56+00:00"
+      },
+      {
+        "id": "78",
+        "created_at": "2026-10-10 04:51:54+00:00",
+        "updated_at": "2026-10-13 04:51:54+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "44",
+        "status": "Rejected",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-11 04:51:54+00:00"
+      },
+      {
+        "id": "79",
+        "created_at": "2026-10-27 04:58:45+00:00",
+        "updated_at": "2026-10-30 04:58:45+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "57",
+        "status": "Interview",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-28 04:58:45+00:00"
+      },
+      {
+        "id": "80",
+        "created_at": "2026-10-11 16:51:53+00:00",
+        "updated_at": "2026-10-14 16:51:53+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "3",
+        "status": "Interview",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-12 16:51:53+00:00"
+      },
+      {
+        "id": "81",
+        "created_at": "2026-10-01 17:11:42+00:00",
+        "updated_at": "2026-10-04 17:11:42+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "38",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-02 17:11:42+00:00"
+      },
+      {
+        "id": "82",
+        "created_at": "2026-09-08 01:02:15+00:00",
+        "updated_at": "2026-09-10 01:02:15+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "21",
+        "status": "Withdrawn",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-09 01:02:15+00:00"
+      },
+      {
+        "id": "83",
+        "created_at": "2026-10-25 15:52:12+00:00",
+        "updated_at": "2026-10-28 15:52:12+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "30",
+        "status": "Interview",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-26 15:52:12+00:00"
+      },
+      {
+        "id": "84",
+        "created_at": "2026-10-20 02:47:48+00:00",
+        "updated_at": "2026-10-23 02:47:48+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "5",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-21 02:47:48+00:00"
+      },
+      {
+        "id": "85",
+        "created_at": "2026-09-24 17:13:26+00:00",
+        "updated_at": "2026-09-24 17:13:26+00:00",
+        "version": 1,
+        "candidate_id": "2",
+        "job_id": "57",
+        "status": "Draft",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "86",
+        "created_at": "2026-11-20 22:45:59+00:00",
+        "updated_at": "2026-11-21 22:45:59+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "19",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-21 22:45:59+00:00"
+      },
+      {
+        "id": "87",
+        "created_at": "2026-11-18 08:40:45+00:00",
+        "updated_at": "2026-11-20 08:40:45+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "40",
+        "status": "Offer",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-19 08:40:45+00:00"
+      },
+      {
+        "id": "88",
+        "created_at": "2026-11-19 07:59:26+00:00",
+        "updated_at": "2026-11-19 07:59:26+00:00",
+        "version": 1,
+        "candidate_id": "3",
+        "job_id": "34",
+        "status": "Draft",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "89",
+        "created_at": "2026-09-11 09:24:42+00:00",
+        "updated_at": "2026-09-12 09:24:42+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "17",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-12 09:24:42+00:00"
+      },
+      {
+        "id": "90",
+        "created_at": "2026-10-04 06:58:08+00:00",
+        "updated_at": "2026-10-05 06:58:08+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "39",
+        "status": "Applied",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-05 06:58:08+00:00"
+      },
+      {
+        "id": "91",
+        "created_at": "2026-10-18 10:21:42+00:00",
+        "updated_at": "2026-10-19 10:21:42+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "55",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-19 10:21:42+00:00"
+      },
+      {
+        "id": "92",
+        "created_at": "2026-11-14 20:50:16+00:00",
+        "updated_at": "2026-11-14 20:50:16+00:00",
+        "version": 1,
+        "candidate_id": "2",
+        "job_id": "3",
+        "status": "Draft",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "93",
+        "created_at": "2026-10-24 13:30:30+00:00",
+        "updated_at": "2026-10-28 13:30:30+00:00",
+        "version": 5,
+        "candidate_id": "2",
+        "job_id": "11",
+        "status": "Offer",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-25 13:30:30+00:00"
+      },
+      {
+        "id": "94",
+        "created_at": "2026-11-25 17:47:13+00:00",
+        "updated_at": "2026-11-26 17:47:13+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "1",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-26 17:47:13+00:00"
+      },
+      {
+        "id": "95",
+        "created_at": "2026-09-04 11:57:05+00:00",
+        "updated_at": "2026-09-05 11:57:05+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "58",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-05 11:57:05+00:00"
+      },
+      {
+        "id": "96",
+        "created_at": "2026-10-12 17:28:32+00:00",
+        "updated_at": "2026-10-15 17:28:32+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "38",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-13 17:28:32+00:00"
+      },
+      {
+        "id": "97",
+        "created_at": "2026-11-17 07:05:57+00:00",
+        "updated_at": "2026-11-18 07:05:57+00:00",
+        "version": 2,
+        "candidate_id": "1",
+        "job_id": "3",
+        "status": "Applied",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-18 07:05:57+00:00"
+      },
+      {
+        "id": "98",
+        "created_at": "2026-10-05 08:07:51+00:00",
+        "updated_at": "2026-10-09 08:07:51+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "16",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-06 08:07:51+00:00"
+      },
+      {
+        "id": "99",
+        "created_at": "2026-09-23 23:38:16+00:00",
+        "updated_at": "2026-09-25 23:38:16+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "10",
+        "status": "Withdrawn",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-24 23:38:16+00:00"
+      },
+      {
+        "id": "100",
+        "created_at": "2026-11-17 21:20:36+00:00",
+        "updated_at": "2026-11-19 21:20:36+00:00",
+        "version": 3,
+        "candidate_id": "2",
+        "job_id": "51",
+        "status": "Withdrawn",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-18 21:20:36+00:00"
+      },
+      {
+        "id": "101",
+        "created_at": "2026-09-16 10:57:28+00:00",
+        "updated_at": "2026-09-17 10:57:28+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "52",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-17 10:57:28+00:00"
+      },
+      {
+        "id": "102",
+        "created_at": "2026-10-16 16:47:14+00:00",
+        "updated_at": "2026-10-16 16:47:14+00:00",
+        "version": 1,
+        "candidate_id": "2",
+        "job_id": "56",
+        "status": "Draft",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "103",
+        "created_at": "2026-10-15 16:35:03+00:00",
+        "updated_at": "2026-10-18 16:35:03+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "13",
+        "status": "Rejected",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-16 16:35:03+00:00"
+      },
+      {
+        "id": "104",
+        "created_at": "2026-11-24 14:19:47+00:00",
+        "updated_at": "2026-11-27 14:19:47+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "20",
+        "status": "Rejected",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-25 14:19:47+00:00"
+      },
+      {
+        "id": "105",
+        "created_at": "2026-11-15 01:58:54+00:00",
+        "updated_at": "2026-11-18 01:58:54+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "18",
+        "status": "Rejected",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-16 01:58:54+00:00"
+      },
+      {
+        "id": "106",
+        "created_at": "2026-11-21 21:52:22+00:00",
+        "updated_at": "2026-11-23 21:52:22+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "33",
+        "status": "Screening",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-22 21:52:22+00:00"
+      },
+      {
+        "id": "107",
+        "created_at": "2026-09-12 04:45:56+00:00",
+        "updated_at": "2026-09-14 04:45:56+00:00",
+        "version": 3,
+        "candidate_id": "3",
+        "job_id": "22",
+        "status": "Withdrawn",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-13 04:45:56+00:00"
+      },
+      {
+        "id": "108",
+        "created_at": "2026-09-26 18:34:53+00:00",
+        "updated_at": "2026-09-29 18:34:53+00:00",
+        "version": 4,
+        "candidate_id": "2",
+        "job_id": "12",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-27 18:34:53+00:00"
+      },
+      {
+        "id": "109",
+        "created_at": "2026-10-04 13:30:33+00:00",
+        "updated_at": "2026-10-07 13:30:33+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "7",
+        "status": "Interview",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-05 13:30:33+00:00"
+      },
+      {
+        "id": "110",
+        "created_at": "2026-10-29 20:34:08+00:00",
+        "updated_at": "2026-10-30 20:34:08+00:00",
+        "version": 2,
+        "candidate_id": "3",
+        "job_id": "51",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-30 20:34:08+00:00"
+      },
+      {
+        "id": "111",
+        "created_at": "2026-10-23 06:41:02+00:00",
+        "updated_at": "2026-10-25 06:41:02+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "34",
+        "status": "Withdrawn",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-24 06:41:02+00:00"
+      },
+      {
+        "id": "112",
+        "created_at": "2026-10-06 08:41:51+00:00",
+        "updated_at": "2026-10-10 08:41:51+00:00",
+        "version": 5,
+        "candidate_id": "3",
+        "job_id": "48",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-07 08:41:51+00:00"
+      },
+      {
+        "id": "113",
+        "created_at": "2026-10-10 15:37:28+00:00",
+        "updated_at": "2026-10-11 15:37:28+00:00",
+        "version": 2,
+        "candidate_id": "2",
+        "job_id": "33",
+        "status": "Applied",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-11 15:37:28+00:00"
+      },
+      {
+        "id": "114",
+        "created_at": "2026-09-19 15:01:11+00:00",
+        "updated_at": "2026-09-22 15:01:11+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "19",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-20 15:01:11+00:00"
+      },
+      {
+        "id": "115",
+        "created_at": "2026-09-17 21:30:47+00:00",
+        "updated_at": "2026-09-21 21:30:47+00:00",
+        "version": 5,
+        "candidate_id": "2",
+        "job_id": "44",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-18 21:30:47+00:00"
+      },
+      {
+        "id": "116",
+        "created_at": "2026-09-28 20:33:26+00:00",
+        "updated_at": "2026-09-28 20:33:26+00:00",
+        "version": 1,
+        "candidate_id": "3",
+        "job_id": "54",
+        "status": "Draft",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": null
+      },
+      {
+        "id": "117",
+        "created_at": "2026-10-16 03:30:03+00:00",
+        "updated_at": "2026-10-19 03:30:03+00:00",
+        "version": 4,
+        "candidate_id": "3",
+        "job_id": "39",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-17 03:30:03+00:00"
+      },
+      {
+        "id": "118",
+        "created_at": "2026-10-20 15:07:18+00:00",
+        "updated_at": "2026-10-24 15:07:18+00:00",
+        "version": 5,
+        "candidate_id": "2",
+        "job_id": "29",
+        "status": "Offer",
+        "source": "Company website",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-10-21 15:07:18+00:00"
+      },
+      {
+        "id": "119",
+        "created_at": "2026-09-23 19:17:00+00:00",
+        "updated_at": "2026-09-25 19:17:00+00:00",
+        "version": 3,
+        "candidate_id": "1",
+        "job_id": "53",
+        "status": "Offer",
+        "source": "LinkedIn",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-09-24 19:17:00+00:00"
+      },
+      {
+        "id": "120",
+        "created_at": "2026-11-14 14:42:35+00:00",
+        "updated_at": "2026-11-17 14:42:35+00:00",
+        "version": 4,
+        "candidate_id": "1",
+        "job_id": "31",
+        "status": "Interview",
+        "source": "Referral",
+        "notes": "Synthetic application for reproducible evaluation",
+        "applied_at": "2026-11-15 14:42:35+00:00"
+      }
+    ],
+    "history": [
+      {
+        "id": "1",
+        "application_id": "1",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-11 23:56:16+00:00"
+      },
+      {
+        "id": "2",
+        "application_id": "1",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-12 23:56:16+00:00"
+      },
+      {
+        "id": "3",
+        "application_id": "2",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-14 13:08:48+00:00"
+      },
+      {
+        "id": "4",
+        "application_id": "2",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-15 13:08:48+00:00"
+      },
+      {
+        "id": "5",
+        "application_id": "3",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-11 21:52:51+00:00"
+      },
+      {
+        "id": "6",
+        "application_id": "3",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-12 21:52:51+00:00"
+      },
+      {
+        "id": "7",
+        "application_id": "4",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-28 07:56:50+00:00"
+      },
+      {
+        "id": "8",
+        "application_id": "4",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-29 07:56:50+00:00"
+      },
+      {
+        "id": "9",
+        "application_id": "4",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-30 07:56:50+00:00"
+      },
+      {
+        "id": "10",
+        "application_id": "4",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-31 07:56:50+00:00"
+      },
+      {
+        "id": "11",
+        "application_id": "5",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-10 02:19:32+00:00"
+      },
+      {
+        "id": "12",
+        "application_id": "6",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-29 10:48:19+00:00"
+      },
+      {
+        "id": "13",
+        "application_id": "6",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-30 10:48:19+00:00"
+      },
+      {
+        "id": "14",
+        "application_id": "7",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-09 12:26:47+00:00"
+      },
+      {
+        "id": "15",
+        "application_id": "7",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-10 12:26:47+00:00"
+      },
+      {
+        "id": "16",
+        "application_id": "7",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-11 12:26:47+00:00"
+      },
+      {
+        "id": "17",
+        "application_id": "7",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-12 12:26:47+00:00"
+      },
+      {
+        "id": "18",
+        "application_id": "8",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-11 17:33:07+00:00"
+      },
+      {
+        "id": "19",
+        "application_id": "8",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-12 17:33:07+00:00"
+      },
+      {
+        "id": "20",
+        "application_id": "8",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-13 17:33:07+00:00"
+      },
+      {
+        "id": "21",
+        "application_id": "8",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-14 17:33:07+00:00"
+      },
+      {
+        "id": "22",
+        "application_id": "8",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-15 17:33:07+00:00"
+      },
+      {
+        "id": "23",
+        "application_id": "9",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-28 00:13:52+00:00"
+      },
+      {
+        "id": "24",
+        "application_id": "9",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-29 00:13:52+00:00"
+      },
+      {
+        "id": "25",
+        "application_id": "9",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-30 00:13:52+00:00"
+      },
+      {
+        "id": "26",
+        "application_id": "10",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-13 16:08:57+00:00"
+      },
+      {
+        "id": "27",
+        "application_id": "10",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-14 16:08:57+00:00"
+      },
+      {
+        "id": "28",
+        "application_id": "10",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-15 16:08:57+00:00"
+      },
+      {
+        "id": "29",
+        "application_id": "10",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-11-16 16:08:57+00:00"
+      },
+      {
+        "id": "30",
+        "application_id": "11",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-04 00:50:28+00:00"
+      },
+      {
+        "id": "31",
+        "application_id": "11",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-05 00:50:28+00:00"
+      },
+      {
+        "id": "32",
+        "application_id": "11",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-06 00:50:28+00:00"
+      },
+      {
+        "id": "33",
+        "application_id": "11",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-07 00:50:28+00:00"
+      },
+      {
+        "id": "34",
+        "application_id": "11",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-08 00:50:28+00:00"
+      },
+      {
+        "id": "35",
+        "application_id": "12",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-14 03:04:12+00:00"
+      },
+      {
+        "id": "36",
+        "application_id": "12",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-15 03:04:12+00:00"
+      },
+      {
+        "id": "37",
+        "application_id": "13",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-10 09:21:55+00:00"
+      },
+      {
+        "id": "38",
+        "application_id": "13",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-11 09:21:55+00:00"
+      },
+      {
+        "id": "39",
+        "application_id": "14",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-26 16:22:41+00:00"
+      },
+      {
+        "id": "40",
+        "application_id": "14",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-27 16:22:41+00:00"
+      },
+      {
+        "id": "41",
+        "application_id": "14",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-28 16:22:41+00:00"
+      },
+      {
+        "id": "42",
+        "application_id": "15",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-13 02:51:57+00:00"
+      },
+      {
+        "id": "43",
+        "application_id": "15",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-14 02:51:57+00:00"
+      },
+      {
+        "id": "44",
+        "application_id": "15",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-15 02:51:57+00:00"
+      },
+      {
+        "id": "45",
+        "application_id": "16",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-20 12:39:10+00:00"
+      },
+      {
+        "id": "46",
+        "application_id": "16",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-21 12:39:10+00:00"
+      },
+      {
+        "id": "47",
+        "application_id": "16",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-22 12:39:10+00:00"
+      },
+      {
+        "id": "48",
+        "application_id": "16",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-23 12:39:10+00:00"
+      },
+      {
+        "id": "49",
+        "application_id": "17",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-06 02:40:14+00:00"
+      },
+      {
+        "id": "50",
+        "application_id": "17",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-07 02:40:14+00:00"
+      },
+      {
+        "id": "51",
+        "application_id": "17",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-10-08 02:40:14+00:00"
+      },
+      {
+        "id": "52",
+        "application_id": "18",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-05 10:46:42+00:00"
+      },
+      {
+        "id": "53",
+        "application_id": "18",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-06 10:46:42+00:00"
+      },
+      {
+        "id": "54",
+        "application_id": "18",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-07 10:46:42+00:00"
+      },
+      {
+        "id": "55",
+        "application_id": "18",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-08 10:46:42+00:00"
+      },
+      {
+        "id": "56",
+        "application_id": "18",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-09-09 10:46:42+00:00"
+      },
+      {
+        "id": "57",
+        "application_id": "19",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-08 17:55:43+00:00"
+      },
+      {
+        "id": "58",
+        "application_id": "19",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-09 17:55:43+00:00"
+      },
+      {
+        "id": "59",
+        "application_id": "19",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-10 17:55:43+00:00"
+      },
+      {
+        "id": "60",
+        "application_id": "19",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-09-11 17:55:43+00:00"
+      },
+      {
+        "id": "61",
+        "application_id": "20",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-27 23:43:31+00:00"
+      },
+      {
+        "id": "62",
+        "application_id": "20",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-28 23:43:31+00:00"
+      },
+      {
+        "id": "63",
+        "application_id": "21",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-16 19:00:41+00:00"
+      },
+      {
+        "id": "64",
+        "application_id": "21",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-17 19:00:41+00:00"
+      },
+      {
+        "id": "65",
+        "application_id": "21",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-18 19:00:41+00:00"
+      },
+      {
+        "id": "66",
+        "application_id": "21",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-09-19 19:00:41+00:00"
+      },
+      {
+        "id": "67",
+        "application_id": "22",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-26 22:06:12+00:00"
+      },
+      {
+        "id": "68",
+        "application_id": "22",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-27 22:06:12+00:00"
+      },
+      {
+        "id": "69",
+        "application_id": "23",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-07 22:22:47+00:00"
+      },
+      {
+        "id": "70",
+        "application_id": "23",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-08 22:22:47+00:00"
+      },
+      {
+        "id": "71",
+        "application_id": "23",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-09 22:22:47+00:00"
+      },
+      {
+        "id": "72",
+        "application_id": "23",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-10 22:22:47+00:00"
+      },
+      {
+        "id": "73",
+        "application_id": "23",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-09-11 22:22:47+00:00"
+      },
+      {
+        "id": "74",
+        "application_id": "24",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-10 18:59:18+00:00"
+      },
+      {
+        "id": "75",
+        "application_id": "24",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-11 18:59:18+00:00"
+      },
+      {
+        "id": "76",
+        "application_id": "25",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-02 03:18:27+00:00"
+      },
+      {
+        "id": "77",
+        "application_id": "25",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-03 03:18:27+00:00"
+      },
+      {
+        "id": "78",
+        "application_id": "26",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-02 11:38:00+00:00"
+      },
+      {
+        "id": "79",
+        "application_id": "26",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-03 11:38:00+00:00"
+      },
+      {
+        "id": "80",
+        "application_id": "27",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-21 11:37:32+00:00"
+      },
+      {
+        "id": "81",
+        "application_id": "27",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-22 11:37:32+00:00"
+      },
+      {
+        "id": "82",
+        "application_id": "28",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-21 15:27:20+00:00"
+      },
+      {
+        "id": "83",
+        "application_id": "28",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-22 15:27:20+00:00"
+      },
+      {
+        "id": "84",
+        "application_id": "28",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-23 15:27:20+00:00"
+      },
+      {
+        "id": "85",
+        "application_id": "28",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-24 15:27:20+00:00"
+      },
+      {
+        "id": "86",
+        "application_id": "28",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-09-25 15:27:20+00:00"
+      },
+      {
+        "id": "87",
+        "application_id": "29",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-02 09:57:12+00:00"
+      },
+      {
+        "id": "88",
+        "application_id": "29",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-03 09:57:12+00:00"
+      },
+      {
+        "id": "89",
+        "application_id": "29",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-04 09:57:12+00:00"
+      },
+      {
+        "id": "90",
+        "application_id": "30",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-24 22:41:01+00:00"
+      },
+      {
+        "id": "91",
+        "application_id": "30",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-25 22:41:01+00:00"
+      },
+      {
+        "id": "92",
+        "application_id": "31",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-12 14:19:23+00:00"
+      },
+      {
+        "id": "93",
+        "application_id": "31",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-13 14:19:23+00:00"
+      },
+      {
+        "id": "94",
+        "application_id": "31",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-14 14:19:23+00:00"
+      },
+      {
+        "id": "95",
+        "application_id": "31",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-15 14:19:23+00:00"
+      },
+      {
+        "id": "96",
+        "application_id": "31",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-16 14:19:23+00:00"
+      },
+      {
+        "id": "97",
+        "application_id": "32",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-14 10:20:10+00:00"
+      },
+      {
+        "id": "98",
+        "application_id": "32",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-15 10:20:10+00:00"
+      },
+      {
+        "id": "99",
+        "application_id": "32",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-16 10:20:10+00:00"
+      },
+      {
+        "id": "100",
+        "application_id": "33",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-11 15:30:03+00:00"
+      },
+      {
+        "id": "101",
+        "application_id": "34",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-28 21:44:01+00:00"
+      },
+      {
+        "id": "102",
+        "application_id": "34",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-29 21:44:01+00:00"
+      },
+      {
+        "id": "103",
+        "application_id": "34",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-30 21:44:01+00:00"
+      },
+      {
+        "id": "104",
+        "application_id": "34",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-31 21:44:01+00:00"
+      },
+      {
+        "id": "105",
+        "application_id": "34",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-11-01 21:44:01+00:00"
+      },
+      {
+        "id": "106",
+        "application_id": "35",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-16 10:38:07+00:00"
+      },
+      {
+        "id": "107",
+        "application_id": "35",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-17 10:38:07+00:00"
+      },
+      {
+        "id": "108",
+        "application_id": "35",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-18 10:38:07+00:00"
+      },
+      {
+        "id": "109",
+        "application_id": "36",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-06 01:10:30+00:00"
+      },
+      {
+        "id": "110",
+        "application_id": "36",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-07 01:10:30+00:00"
+      },
+      {
+        "id": "111",
+        "application_id": "36",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-11-08 01:10:30+00:00"
+      },
+      {
+        "id": "112",
+        "application_id": "37",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-23 03:13:53+00:00"
+      },
+      {
+        "id": "113",
+        "application_id": "37",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-24 03:13:53+00:00"
+      },
+      {
+        "id": "114",
+        "application_id": "37",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-25 03:13:53+00:00"
+      },
+      {
+        "id": "115",
+        "application_id": "37",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-26 03:13:53+00:00"
+      },
+      {
+        "id": "116",
+        "application_id": "37",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-27 03:13:53+00:00"
+      },
+      {
+        "id": "117",
+        "application_id": "38",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-11 19:56:07+00:00"
+      },
+      {
+        "id": "118",
+        "application_id": "38",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-12 19:56:07+00:00"
+      },
+      {
+        "id": "119",
+        "application_id": "38",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-13 19:56:07+00:00"
+      },
+      {
+        "id": "120",
+        "application_id": "38",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-14 19:56:07+00:00"
+      },
+      {
+        "id": "121",
+        "application_id": "39",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-01 07:33:43+00:00"
+      },
+      {
+        "id": "122",
+        "application_id": "39",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-02 07:33:43+00:00"
+      },
+      {
+        "id": "123",
+        "application_id": "40",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-11 07:57:18+00:00"
+      },
+      {
+        "id": "124",
+        "application_id": "40",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-12 07:57:18+00:00"
+      },
+      {
+        "id": "125",
+        "application_id": "41",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-20 06:56:24+00:00"
+      },
+      {
+        "id": "126",
+        "application_id": "41",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-21 06:56:24+00:00"
+      },
+      {
+        "id": "127",
+        "application_id": "41",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-22 06:56:24+00:00"
+      },
+      {
+        "id": "128",
+        "application_id": "41",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-10-23 06:56:24+00:00"
+      },
+      {
+        "id": "129",
+        "application_id": "42",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-23 08:50:39+00:00"
+      },
+      {
+        "id": "130",
+        "application_id": "42",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-24 08:50:39+00:00"
+      },
+      {
+        "id": "131",
+        "application_id": "42",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-25 08:50:39+00:00"
+      },
+      {
+        "id": "132",
+        "application_id": "42",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-10-26 08:50:39+00:00"
+      },
+      {
+        "id": "133",
+        "application_id": "43",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-02 11:20:18+00:00"
+      },
+      {
+        "id": "134",
+        "application_id": "44",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-06 05:48:23+00:00"
+      },
+      {
+        "id": "135",
+        "application_id": "44",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-07 05:48:23+00:00"
+      },
+      {
+        "id": "136",
+        "application_id": "45",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-25 05:54:38+00:00"
+      },
+      {
+        "id": "137",
+        "application_id": "46",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-18 04:26:23+00:00"
+      },
+      {
+        "id": "138",
+        "application_id": "46",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-19 04:26:23+00:00"
+      },
+      {
+        "id": "139",
+        "application_id": "47",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-04 01:19:51+00:00"
+      },
+      {
+        "id": "140",
+        "application_id": "47",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-05 01:19:51+00:00"
+      },
+      {
+        "id": "141",
+        "application_id": "48",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-22 05:34:08+00:00"
+      },
+      {
+        "id": "142",
+        "application_id": "48",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-23 05:34:08+00:00"
+      },
+      {
+        "id": "143",
+        "application_id": "49",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-23 08:39:03+00:00"
+      },
+      {
+        "id": "144",
+        "application_id": "49",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-24 08:39:03+00:00"
+      },
+      {
+        "id": "145",
+        "application_id": "49",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-25 08:39:03+00:00"
+      },
+      {
+        "id": "146",
+        "application_id": "50",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-01 06:21:05+00:00"
+      },
+      {
+        "id": "147",
+        "application_id": "50",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-02 06:21:05+00:00"
+      },
+      {
+        "id": "148",
+        "application_id": "51",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-13 12:50:49+00:00"
+      },
+      {
+        "id": "149",
+        "application_id": "51",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-14 12:50:49+00:00"
+      },
+      {
+        "id": "150",
+        "application_id": "51",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-15 12:50:49+00:00"
+      },
+      {
+        "id": "151",
+        "application_id": "51",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-16 12:50:49+00:00"
+      },
+      {
+        "id": "152",
+        "application_id": "52",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-22 19:34:57+00:00"
+      },
+      {
+        "id": "153",
+        "application_id": "52",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-23 19:34:57+00:00"
+      },
+      {
+        "id": "154",
+        "application_id": "53",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-24 18:43:50+00:00"
+      },
+      {
+        "id": "155",
+        "application_id": "54",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-07 21:25:33+00:00"
+      },
+      {
+        "id": "156",
+        "application_id": "54",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-08 21:25:33+00:00"
+      },
+      {
+        "id": "157",
+        "application_id": "55",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-28 00:53:56+00:00"
+      },
+      {
+        "id": "158",
+        "application_id": "55",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-29 00:53:56+00:00"
+      },
+      {
+        "id": "159",
+        "application_id": "55",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-30 00:53:56+00:00"
+      },
+      {
+        "id": "160",
+        "application_id": "55",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-01 00:53:56+00:00"
+      },
+      {
+        "id": "161",
+        "application_id": "56",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-25 16:06:05+00:00"
+      },
+      {
+        "id": "162",
+        "application_id": "56",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-26 16:06:05+00:00"
+      },
+      {
+        "id": "163",
+        "application_id": "57",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-16 04:17:44+00:00"
+      },
+      {
+        "id": "164",
+        "application_id": "57",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-17 04:17:44+00:00"
+      },
+      {
+        "id": "165",
+        "application_id": "57",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-18 04:17:44+00:00"
+      },
+      {
+        "id": "166",
+        "application_id": "58",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-10 03:47:42+00:00"
+      },
+      {
+        "id": "167",
+        "application_id": "58",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-11 03:47:42+00:00"
+      },
+      {
+        "id": "168",
+        "application_id": "58",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-12 03:47:42+00:00"
+      },
+      {
+        "id": "169",
+        "application_id": "59",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-12 03:00:35+00:00"
+      },
+      {
+        "id": "170",
+        "application_id": "59",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-13 03:00:35+00:00"
+      },
+      {
+        "id": "171",
+        "application_id": "59",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-14 03:00:35+00:00"
+      },
+      {
+        "id": "172",
+        "application_id": "60",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-06 06:13:40+00:00"
+      },
+      {
+        "id": "173",
+        "application_id": "60",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-07 06:13:40+00:00"
+      },
+      {
+        "id": "174",
+        "application_id": "60",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-08 06:13:40+00:00"
+      },
+      {
+        "id": "175",
+        "application_id": "60",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-09-09 06:13:40+00:00"
+      },
+      {
+        "id": "176",
+        "application_id": "61",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-10 13:19:48+00:00"
+      },
+      {
+        "id": "177",
+        "application_id": "61",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-11 13:19:48+00:00"
+      },
+      {
+        "id": "178",
+        "application_id": "61",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Offer",
+        "occurred_at": "2026-09-12 13:19:48+00:00"
+      },
+      {
+        "id": "179",
+        "application_id": "62",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-17 17:30:56+00:00"
+      },
+      {
+        "id": "180",
+        "application_id": "62",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-18 17:30:56+00:00"
+      },
+      {
+        "id": "181",
+        "application_id": "62",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-19 17:30:56+00:00"
+      },
+      {
+        "id": "182",
+        "application_id": "62",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-20 17:30:56+00:00"
+      },
+      {
+        "id": "183",
+        "application_id": "62",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-11-21 17:30:56+00:00"
+      },
+      {
+        "id": "184",
+        "application_id": "63",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-23 01:38:10+00:00"
+      },
+      {
+        "id": "185",
+        "application_id": "63",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-24 01:38:10+00:00"
+      },
+      {
+        "id": "186",
+        "application_id": "64",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-28 01:03:26+00:00"
+      },
+      {
+        "id": "187",
+        "application_id": "64",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-29 01:03:26+00:00"
+      },
+      {
+        "id": "188",
+        "application_id": "64",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-30 01:03:26+00:00"
+      },
+      {
+        "id": "189",
+        "application_id": "65",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-23 02:32:50+00:00"
+      },
+      {
+        "id": "190",
+        "application_id": "65",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-24 02:32:50+00:00"
+      },
+      {
+        "id": "191",
+        "application_id": "65",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-25 02:32:50+00:00"
+      },
+      {
+        "id": "192",
+        "application_id": "65",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-11-26 02:32:50+00:00"
+      },
+      {
+        "id": "193",
+        "application_id": "66",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-23 11:39:40+00:00"
+      },
+      {
+        "id": "194",
+        "application_id": "67",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-22 09:36:15+00:00"
+      },
+      {
+        "id": "195",
+        "application_id": "67",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-23 09:36:15+00:00"
+      },
+      {
+        "id": "196",
+        "application_id": "67",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-11-24 09:36:15+00:00"
+      },
+      {
+        "id": "197",
+        "application_id": "68",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-23 22:46:53+00:00"
+      },
+      {
+        "id": "198",
+        "application_id": "68",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-24 22:46:53+00:00"
+      },
+      {
+        "id": "199",
+        "application_id": "68",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-25 22:46:53+00:00"
+      },
+      {
+        "id": "200",
+        "application_id": "68",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-26 22:46:53+00:00"
+      },
+      {
+        "id": "201",
+        "application_id": "69",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-07 19:04:16+00:00"
+      },
+      {
+        "id": "202",
+        "application_id": "70",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-15 04:14:46+00:00"
+      },
+      {
+        "id": "203",
+        "application_id": "70",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-16 04:14:46+00:00"
+      },
+      {
+        "id": "204",
+        "application_id": "70",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-17 04:14:46+00:00"
+      },
+      {
+        "id": "205",
+        "application_id": "70",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-10-18 04:14:46+00:00"
+      },
+      {
+        "id": "206",
+        "application_id": "71",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-24 23:02:02+00:00"
+      },
+      {
+        "id": "207",
+        "application_id": "71",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-25 23:02:02+00:00"
+      },
+      {
+        "id": "208",
+        "application_id": "71",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-26 23:02:02+00:00"
+      },
+      {
+        "id": "209",
+        "application_id": "72",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-19 10:29:38+00:00"
+      },
+      {
+        "id": "210",
+        "application_id": "72",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-20 10:29:38+00:00"
+      },
+      {
+        "id": "211",
+        "application_id": "72",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-21 10:29:38+00:00"
+      },
+      {
+        "id": "212",
+        "application_id": "72",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-22 10:29:38+00:00"
+      },
+      {
+        "id": "213",
+        "application_id": "73",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-27 05:35:16+00:00"
+      },
+      {
+        "id": "214",
+        "application_id": "73",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-28 05:35:16+00:00"
+      },
+      {
+        "id": "215",
+        "application_id": "73",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-29 05:35:16+00:00"
+      },
+      {
+        "id": "216",
+        "application_id": "74",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-01 10:45:07+00:00"
+      },
+      {
+        "id": "217",
+        "application_id": "75",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-19 19:43:34+00:00"
+      },
+      {
+        "id": "218",
+        "application_id": "75",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-20 19:43:34+00:00"
+      },
+      {
+        "id": "219",
+        "application_id": "75",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-21 19:43:34+00:00"
+      },
+      {
+        "id": "220",
+        "application_id": "75",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-22 19:43:34+00:00"
+      },
+      {
+        "id": "221",
+        "application_id": "76",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-20 07:19:34+00:00"
+      },
+      {
+        "id": "222",
+        "application_id": "77",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-28 18:31:56+00:00"
+      },
+      {
+        "id": "223",
+        "application_id": "77",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-29 18:31:56+00:00"
+      },
+      {
+        "id": "224",
+        "application_id": "78",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-10 04:51:54+00:00"
+      },
+      {
+        "id": "225",
+        "application_id": "78",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-11 04:51:54+00:00"
+      },
+      {
+        "id": "226",
+        "application_id": "78",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-12 04:51:54+00:00"
+      },
+      {
+        "id": "227",
+        "application_id": "78",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-10-13 04:51:54+00:00"
+      },
+      {
+        "id": "228",
+        "application_id": "79",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-27 04:58:45+00:00"
+      },
+      {
+        "id": "229",
+        "application_id": "79",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-28 04:58:45+00:00"
+      },
+      {
+        "id": "230",
+        "application_id": "79",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-29 04:58:45+00:00"
+      },
+      {
+        "id": "231",
+        "application_id": "79",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-30 04:58:45+00:00"
+      },
+      {
+        "id": "232",
+        "application_id": "80",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-11 16:51:53+00:00"
+      },
+      {
+        "id": "233",
+        "application_id": "80",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-12 16:51:53+00:00"
+      },
+      {
+        "id": "234",
+        "application_id": "80",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-13 16:51:53+00:00"
+      },
+      {
+        "id": "235",
+        "application_id": "80",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-14 16:51:53+00:00"
+      },
+      {
+        "id": "236",
+        "application_id": "81",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-01 17:11:42+00:00"
+      },
+      {
+        "id": "237",
+        "application_id": "81",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-02 17:11:42+00:00"
+      },
+      {
+        "id": "238",
+        "application_id": "81",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-03 17:11:42+00:00"
+      },
+      {
+        "id": "239",
+        "application_id": "81",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-04 17:11:42+00:00"
+      },
+      {
+        "id": "240",
+        "application_id": "82",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-08 01:02:15+00:00"
+      },
+      {
+        "id": "241",
+        "application_id": "82",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-09 01:02:15+00:00"
+      },
+      {
+        "id": "242",
+        "application_id": "82",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-09-10 01:02:15+00:00"
+      },
+      {
+        "id": "243",
+        "application_id": "83",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-25 15:52:12+00:00"
+      },
+      {
+        "id": "244",
+        "application_id": "83",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-26 15:52:12+00:00"
+      },
+      {
+        "id": "245",
+        "application_id": "83",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-27 15:52:12+00:00"
+      },
+      {
+        "id": "246",
+        "application_id": "83",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-28 15:52:12+00:00"
+      },
+      {
+        "id": "247",
+        "application_id": "84",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-20 02:47:48+00:00"
+      },
+      {
+        "id": "248",
+        "application_id": "84",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-21 02:47:48+00:00"
+      },
+      {
+        "id": "249",
+        "application_id": "84",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-22 02:47:48+00:00"
+      },
+      {
+        "id": "250",
+        "application_id": "84",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-23 02:47:48+00:00"
+      },
+      {
+        "id": "251",
+        "application_id": "85",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-24 17:13:26+00:00"
+      },
+      {
+        "id": "252",
+        "application_id": "86",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-20 22:45:59+00:00"
+      },
+      {
+        "id": "253",
+        "application_id": "86",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-21 22:45:59+00:00"
+      },
+      {
+        "id": "254",
+        "application_id": "87",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-18 08:40:45+00:00"
+      },
+      {
+        "id": "255",
+        "application_id": "87",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-19 08:40:45+00:00"
+      },
+      {
+        "id": "256",
+        "application_id": "87",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Offer",
+        "occurred_at": "2026-11-20 08:40:45+00:00"
+      },
+      {
+        "id": "257",
+        "application_id": "88",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-19 07:59:26+00:00"
+      },
+      {
+        "id": "258",
+        "application_id": "89",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-11 09:24:42+00:00"
+      },
+      {
+        "id": "259",
+        "application_id": "89",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-12 09:24:42+00:00"
+      },
+      {
+        "id": "260",
+        "application_id": "90",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-04 06:58:08+00:00"
+      },
+      {
+        "id": "261",
+        "application_id": "90",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-05 06:58:08+00:00"
+      },
+      {
+        "id": "262",
+        "application_id": "91",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-18 10:21:42+00:00"
+      },
+      {
+        "id": "263",
+        "application_id": "91",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-19 10:21:42+00:00"
+      },
+      {
+        "id": "264",
+        "application_id": "92",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-14 20:50:16+00:00"
+      },
+      {
+        "id": "265",
+        "application_id": "93",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-24 13:30:30+00:00"
+      },
+      {
+        "id": "266",
+        "application_id": "93",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-25 13:30:30+00:00"
+      },
+      {
+        "id": "267",
+        "application_id": "93",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-26 13:30:30+00:00"
+      },
+      {
+        "id": "268",
+        "application_id": "93",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-27 13:30:30+00:00"
+      },
+      {
+        "id": "269",
+        "application_id": "93",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-28 13:30:30+00:00"
+      },
+      {
+        "id": "270",
+        "application_id": "94",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-25 17:47:13+00:00"
+      },
+      {
+        "id": "271",
+        "application_id": "94",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-26 17:47:13+00:00"
+      },
+      {
+        "id": "272",
+        "application_id": "95",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-04 11:57:05+00:00"
+      },
+      {
+        "id": "273",
+        "application_id": "95",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-05 11:57:05+00:00"
+      },
+      {
+        "id": "274",
+        "application_id": "96",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-12 17:28:32+00:00"
+      },
+      {
+        "id": "275",
+        "application_id": "96",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-13 17:28:32+00:00"
+      },
+      {
+        "id": "276",
+        "application_id": "96",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-14 17:28:32+00:00"
+      },
+      {
+        "id": "277",
+        "application_id": "96",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-15 17:28:32+00:00"
+      },
+      {
+        "id": "278",
+        "application_id": "97",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-17 07:05:57+00:00"
+      },
+      {
+        "id": "279",
+        "application_id": "97",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-18 07:05:57+00:00"
+      },
+      {
+        "id": "280",
+        "application_id": "98",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-05 08:07:51+00:00"
+      },
+      {
+        "id": "281",
+        "application_id": "98",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-06 08:07:51+00:00"
+      },
+      {
+        "id": "282",
+        "application_id": "98",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-07 08:07:51+00:00"
+      },
+      {
+        "id": "283",
+        "application_id": "98",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-08 08:07:51+00:00"
+      },
+      {
+        "id": "284",
+        "application_id": "98",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-09 08:07:51+00:00"
+      },
+      {
+        "id": "285",
+        "application_id": "99",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-23 23:38:16+00:00"
+      },
+      {
+        "id": "286",
+        "application_id": "99",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-24 23:38:16+00:00"
+      },
+      {
+        "id": "287",
+        "application_id": "99",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-09-25 23:38:16+00:00"
+      },
+      {
+        "id": "288",
+        "application_id": "100",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-17 21:20:36+00:00"
+      },
+      {
+        "id": "289",
+        "application_id": "100",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-18 21:20:36+00:00"
+      },
+      {
+        "id": "290",
+        "application_id": "100",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-11-19 21:20:36+00:00"
+      },
+      {
+        "id": "291",
+        "application_id": "101",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-16 10:57:28+00:00"
+      },
+      {
+        "id": "292",
+        "application_id": "101",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-17 10:57:28+00:00"
+      },
+      {
+        "id": "293",
+        "application_id": "102",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-16 16:47:14+00:00"
+      },
+      {
+        "id": "294",
+        "application_id": "103",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-15 16:35:03+00:00"
+      },
+      {
+        "id": "295",
+        "application_id": "103",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-16 16:35:03+00:00"
+      },
+      {
+        "id": "296",
+        "application_id": "103",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-17 16:35:03+00:00"
+      },
+      {
+        "id": "297",
+        "application_id": "103",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-10-18 16:35:03+00:00"
+      },
+      {
+        "id": "298",
+        "application_id": "104",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-24 14:19:47+00:00"
+      },
+      {
+        "id": "299",
+        "application_id": "104",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-25 14:19:47+00:00"
+      },
+      {
+        "id": "300",
+        "application_id": "104",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-26 14:19:47+00:00"
+      },
+      {
+        "id": "301",
+        "application_id": "104",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-11-27 14:19:47+00:00"
+      },
+      {
+        "id": "302",
+        "application_id": "105",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-15 01:58:54+00:00"
+      },
+      {
+        "id": "303",
+        "application_id": "105",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-16 01:58:54+00:00"
+      },
+      {
+        "id": "304",
+        "application_id": "105",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-17 01:58:54+00:00"
+      },
+      {
+        "id": "305",
+        "application_id": "105",
+        "sequence_no": 4,
+        "from_status": "Interview",
+        "to_status": "Rejected",
+        "occurred_at": "2026-11-18 01:58:54+00:00"
+      },
+      {
+        "id": "306",
+        "application_id": "106",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-21 21:52:22+00:00"
+      },
+      {
+        "id": "307",
+        "application_id": "106",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-22 21:52:22+00:00"
+      },
+      {
+        "id": "308",
+        "application_id": "106",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-23 21:52:22+00:00"
+      },
+      {
+        "id": "309",
+        "application_id": "107",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-12 04:45:56+00:00"
+      },
+      {
+        "id": "310",
+        "application_id": "107",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-13 04:45:56+00:00"
+      },
+      {
+        "id": "311",
+        "application_id": "107",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-09-14 04:45:56+00:00"
+      },
+      {
+        "id": "312",
+        "application_id": "108",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-26 18:34:53+00:00"
+      },
+      {
+        "id": "313",
+        "application_id": "108",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-27 18:34:53+00:00"
+      },
+      {
+        "id": "314",
+        "application_id": "108",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-28 18:34:53+00:00"
+      },
+      {
+        "id": "315",
+        "application_id": "108",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-29 18:34:53+00:00"
+      },
+      {
+        "id": "316",
+        "application_id": "109",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-04 13:30:33+00:00"
+      },
+      {
+        "id": "317",
+        "application_id": "109",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-05 13:30:33+00:00"
+      },
+      {
+        "id": "318",
+        "application_id": "109",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-06 13:30:33+00:00"
+      },
+      {
+        "id": "319",
+        "application_id": "109",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-07 13:30:33+00:00"
+      },
+      {
+        "id": "320",
+        "application_id": "110",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-29 20:34:08+00:00"
+      },
+      {
+        "id": "321",
+        "application_id": "110",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-30 20:34:08+00:00"
+      },
+      {
+        "id": "322",
+        "application_id": "111",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-23 06:41:02+00:00"
+      },
+      {
+        "id": "323",
+        "application_id": "111",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-24 06:41:02+00:00"
+      },
+      {
+        "id": "324",
+        "application_id": "111",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Withdrawn",
+        "occurred_at": "2026-10-25 06:41:02+00:00"
+      },
+      {
+        "id": "325",
+        "application_id": "112",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-06 08:41:51+00:00"
+      },
+      {
+        "id": "326",
+        "application_id": "112",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-07 08:41:51+00:00"
+      },
+      {
+        "id": "327",
+        "application_id": "112",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-08 08:41:51+00:00"
+      },
+      {
+        "id": "328",
+        "application_id": "112",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-09 08:41:51+00:00"
+      },
+      {
+        "id": "329",
+        "application_id": "112",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-10 08:41:51+00:00"
+      },
+      {
+        "id": "330",
+        "application_id": "113",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-10 15:37:28+00:00"
+      },
+      {
+        "id": "331",
+        "application_id": "113",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-11 15:37:28+00:00"
+      },
+      {
+        "id": "332",
+        "application_id": "114",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-19 15:01:11+00:00"
+      },
+      {
+        "id": "333",
+        "application_id": "114",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-20 15:01:11+00:00"
+      },
+      {
+        "id": "334",
+        "application_id": "114",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-21 15:01:11+00:00"
+      },
+      {
+        "id": "335",
+        "application_id": "114",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-22 15:01:11+00:00"
+      },
+      {
+        "id": "336",
+        "application_id": "115",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-17 21:30:47+00:00"
+      },
+      {
+        "id": "337",
+        "application_id": "115",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-18 21:30:47+00:00"
+      },
+      {
+        "id": "338",
+        "application_id": "115",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-09-19 21:30:47+00:00"
+      },
+      {
+        "id": "339",
+        "application_id": "115",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-09-20 21:30:47+00:00"
+      },
+      {
+        "id": "340",
+        "application_id": "115",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-09-21 21:30:47+00:00"
+      },
+      {
+        "id": "341",
+        "application_id": "116",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-28 20:33:26+00:00"
+      },
+      {
+        "id": "342",
+        "application_id": "117",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-16 03:30:03+00:00"
+      },
+      {
+        "id": "343",
+        "application_id": "117",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-17 03:30:03+00:00"
+      },
+      {
+        "id": "344",
+        "application_id": "117",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-18 03:30:03+00:00"
+      },
+      {
+        "id": "345",
+        "application_id": "117",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-19 03:30:03+00:00"
+      },
+      {
+        "id": "346",
+        "application_id": "118",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-10-20 15:07:18+00:00"
+      },
+      {
+        "id": "347",
+        "application_id": "118",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-10-21 15:07:18+00:00"
+      },
+      {
+        "id": "348",
+        "application_id": "118",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-10-22 15:07:18+00:00"
+      },
+      {
+        "id": "349",
+        "application_id": "118",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-10-23 15:07:18+00:00"
+      },
+      {
+        "id": "350",
+        "application_id": "118",
+        "sequence_no": 5,
+        "from_status": "Interview",
+        "to_status": "Offer",
+        "occurred_at": "2026-10-24 15:07:18+00:00"
+      },
+      {
+        "id": "351",
+        "application_id": "119",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-09-23 19:17:00+00:00"
+      },
+      {
+        "id": "352",
+        "application_id": "119",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-09-24 19:17:00+00:00"
+      },
+      {
+        "id": "353",
+        "application_id": "119",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Offer",
+        "occurred_at": "2026-09-25 19:17:00+00:00"
+      },
+      {
+        "id": "354",
+        "application_id": "120",
+        "sequence_no": 1,
+        "from_status": null,
+        "to_status": "Draft",
+        "occurred_at": "2026-11-14 14:42:35+00:00"
+      },
+      {
+        "id": "355",
+        "application_id": "120",
+        "sequence_no": 2,
+        "from_status": "Draft",
+        "to_status": "Applied",
+        "occurred_at": "2026-11-15 14:42:35+00:00"
+      },
+      {
+        "id": "356",
+        "application_id": "120",
+        "sequence_no": 3,
+        "from_status": "Applied",
+        "to_status": "Screening",
+        "occurred_at": "2026-11-16 14:42:35+00:00"
+      },
+      {
+        "id": "357",
+        "application_id": "120",
+        "sequence_no": 4,
+        "from_status": "Screening",
+        "to_status": "Interview",
+        "occurred_at": "2026-11-17 14:42:35+00:00"
+      }
+    ],
+    "interviews": [
+      {
+        "id": "1",
+        "created_at": "2026-10-31 07:56:50+00:00",
+        "updated_at": "2026-10-31 07:56:50+00:00",
+        "version": 1,
+        "application_id": "4",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-31 08:56:50+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "2",
+        "created_at": "2026-10-31 07:56:50+00:00",
+        "updated_at": "2026-10-31 07:56:50+00:00",
+        "version": 1,
+        "application_id": "4",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-31 09:56:50+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "3",
+        "created_at": "2026-11-12 12:26:47+00:00",
+        "updated_at": "2026-11-12 12:26:47+00:00",
+        "version": 1,
+        "application_id": "7",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-12 13:26:47+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "4",
+        "created_at": "2026-11-12 12:26:47+00:00",
+        "updated_at": "2026-11-12 12:26:47+00:00",
+        "version": 1,
+        "application_id": "7",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-12 14:26:47+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "5",
+        "created_at": "2026-10-14 17:33:07+00:00",
+        "updated_at": "2026-10-14 17:33:07+00:00",
+        "version": 1,
+        "application_id": "8",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-14 18:33:07+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "6",
+        "created_at": "2026-11-15 16:08:57+00:00",
+        "updated_at": "2026-11-15 16:08:57+00:00",
+        "version": 1,
+        "application_id": "10",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-15 17:08:57+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "7",
+        "created_at": "2026-11-15 16:08:57+00:00",
+        "updated_at": "2026-11-15 16:08:57+00:00",
+        "version": 1,
+        "application_id": "10",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-15 18:08:57+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "8",
+        "created_at": "2026-10-07 00:50:28+00:00",
+        "updated_at": "2026-10-07 00:50:28+00:00",
+        "version": 1,
+        "application_id": "11",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-07 01:50:28+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "9",
+        "created_at": "2026-11-23 12:39:10+00:00",
+        "updated_at": "2026-11-23 12:39:10+00:00",
+        "version": 1,
+        "application_id": "16",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-23 13:39:10+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "10",
+        "created_at": "2026-11-23 12:39:10+00:00",
+        "updated_at": "2026-11-23 12:39:10+00:00",
+        "version": 1,
+        "application_id": "16",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-23 14:39:10+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "11",
+        "created_at": "2026-09-08 10:46:42+00:00",
+        "updated_at": "2026-09-08 10:46:42+00:00",
+        "version": 1,
+        "application_id": "18",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-08 11:46:42+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "12",
+        "created_at": "2026-09-10 17:55:43+00:00",
+        "updated_at": "2026-09-10 17:55:43+00:00",
+        "version": 1,
+        "application_id": "19",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-10 18:55:43+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "13",
+        "created_at": "2026-09-10 17:55:43+00:00",
+        "updated_at": "2026-09-10 17:55:43+00:00",
+        "version": 1,
+        "application_id": "19",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-10 19:55:43+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "14",
+        "created_at": "2026-09-18 19:00:41+00:00",
+        "updated_at": "2026-09-18 19:00:41+00:00",
+        "version": 1,
+        "application_id": "21",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-18 20:00:41+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "15",
+        "created_at": "2026-09-10 22:22:47+00:00",
+        "updated_at": "2026-09-10 22:22:47+00:00",
+        "version": 1,
+        "application_id": "23",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-10 23:22:47+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "16",
+        "created_at": "2026-09-24 15:27:20+00:00",
+        "updated_at": "2026-09-24 15:27:20+00:00",
+        "version": 1,
+        "application_id": "28",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-24 16:27:20+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "17",
+        "created_at": "2026-09-24 15:27:20+00:00",
+        "updated_at": "2026-09-24 15:27:20+00:00",
+        "version": 1,
+        "application_id": "28",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-24 17:27:20+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "18",
+        "created_at": "2026-10-15 14:19:23+00:00",
+        "updated_at": "2026-10-15 14:19:23+00:00",
+        "version": 1,
+        "application_id": "31",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-15 15:19:23+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "19",
+        "created_at": "2026-10-15 14:19:23+00:00",
+        "updated_at": "2026-10-15 14:19:23+00:00",
+        "version": 1,
+        "application_id": "31",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-15 16:19:23+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "20",
+        "created_at": "2026-10-31 21:44:01+00:00",
+        "updated_at": "2026-10-31 21:44:01+00:00",
+        "version": 1,
+        "application_id": "34",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-31 22:44:01+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "21",
+        "created_at": "2026-10-31 21:44:01+00:00",
+        "updated_at": "2026-10-31 21:44:01+00:00",
+        "version": 1,
+        "application_id": "34",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-31 23:44:01+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "22",
+        "created_at": "2026-10-26 03:13:53+00:00",
+        "updated_at": "2026-10-26 03:13:53+00:00",
+        "version": 1,
+        "application_id": "37",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-26 04:13:53+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "23",
+        "created_at": "2026-10-26 03:13:53+00:00",
+        "updated_at": "2026-10-26 03:13:53+00:00",
+        "version": 1,
+        "application_id": "37",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-26 05:13:53+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "24",
+        "created_at": "2026-09-14 19:56:07+00:00",
+        "updated_at": "2026-09-14 19:56:07+00:00",
+        "version": 1,
+        "application_id": "38",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-14 20:56:07+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "25",
+        "created_at": "2026-10-22 06:56:24+00:00",
+        "updated_at": "2026-10-22 06:56:24+00:00",
+        "version": 1,
+        "application_id": "41",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-22 07:56:24+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "26",
+        "created_at": "2026-10-25 08:50:39+00:00",
+        "updated_at": "2026-10-25 08:50:39+00:00",
+        "version": 1,
+        "application_id": "42",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-25 09:50:39+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "27",
+        "created_at": "2026-10-16 12:50:49+00:00",
+        "updated_at": "2026-10-16 12:50:49+00:00",
+        "version": 1,
+        "application_id": "51",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-16 13:50:49+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "28",
+        "created_at": "2026-10-01 00:53:56+00:00",
+        "updated_at": "2026-10-01 00:53:56+00:00",
+        "version": 1,
+        "application_id": "55",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-01 01:53:56+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "29",
+        "created_at": "2026-10-01 00:53:56+00:00",
+        "updated_at": "2026-10-01 00:53:56+00:00",
+        "version": 1,
+        "application_id": "55",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-01 02:53:56+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "30",
+        "created_at": "2026-09-08 06:13:40+00:00",
+        "updated_at": "2026-09-08 06:13:40+00:00",
+        "version": 1,
+        "application_id": "60",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-08 07:13:40+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "31",
+        "created_at": "2026-11-20 17:30:56+00:00",
+        "updated_at": "2026-11-20 17:30:56+00:00",
+        "version": 1,
+        "application_id": "62",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-20 18:30:56+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "32",
+        "created_at": "2026-11-25 02:32:50+00:00",
+        "updated_at": "2026-11-25 02:32:50+00:00",
+        "version": 1,
+        "application_id": "65",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-25 03:32:50+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "33",
+        "created_at": "2026-11-26 22:46:53+00:00",
+        "updated_at": "2026-11-26 22:46:53+00:00",
+        "version": 1,
+        "application_id": "68",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-26 23:46:53+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "34",
+        "created_at": "2026-10-17 04:14:46+00:00",
+        "updated_at": "2026-10-17 04:14:46+00:00",
+        "version": 1,
+        "application_id": "70",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-17 05:14:46+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "35",
+        "created_at": "2026-10-17 04:14:46+00:00",
+        "updated_at": "2026-10-17 04:14:46+00:00",
+        "version": 1,
+        "application_id": "70",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-17 06:14:46+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "36",
+        "created_at": "2026-09-22 10:29:38+00:00",
+        "updated_at": "2026-09-22 10:29:38+00:00",
+        "version": 1,
+        "application_id": "72",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-22 11:29:38+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "37",
+        "created_at": "2026-10-22 19:43:34+00:00",
+        "updated_at": "2026-10-22 19:43:34+00:00",
+        "version": 1,
+        "application_id": "75",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-22 20:43:34+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "38",
+        "created_at": "2026-10-12 04:51:54+00:00",
+        "updated_at": "2026-10-12 04:51:54+00:00",
+        "version": 1,
+        "application_id": "78",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-12 05:51:54+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "39",
+        "created_at": "2026-10-30 04:58:45+00:00",
+        "updated_at": "2026-10-30 04:58:45+00:00",
+        "version": 1,
+        "application_id": "79",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-30 05:58:45+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "40",
+        "created_at": "2026-10-30 04:58:45+00:00",
+        "updated_at": "2026-10-30 04:58:45+00:00",
+        "version": 1,
+        "application_id": "79",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-30 06:58:45+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "41",
+        "created_at": "2026-10-14 16:51:53+00:00",
+        "updated_at": "2026-10-14 16:51:53+00:00",
+        "version": 1,
+        "application_id": "80",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-14 17:51:53+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "42",
+        "created_at": "2026-10-04 17:11:42+00:00",
+        "updated_at": "2026-10-04 17:11:42+00:00",
+        "version": 1,
+        "application_id": "81",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-04 18:11:42+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "43",
+        "created_at": "2026-10-28 15:52:12+00:00",
+        "updated_at": "2026-10-28 15:52:12+00:00",
+        "version": 1,
+        "application_id": "83",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-28 16:52:12+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "44",
+        "created_at": "2026-10-23 02:47:48+00:00",
+        "updated_at": "2026-10-23 02:47:48+00:00",
+        "version": 1,
+        "application_id": "84",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-23 03:47:48+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "45",
+        "created_at": "2026-10-27 13:30:30+00:00",
+        "updated_at": "2026-10-27 13:30:30+00:00",
+        "version": 1,
+        "application_id": "93",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-27 14:30:30+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "46",
+        "created_at": "2026-10-15 17:28:32+00:00",
+        "updated_at": "2026-10-15 17:28:32+00:00",
+        "version": 1,
+        "application_id": "96",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-15 18:28:32+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "47",
+        "created_at": "2026-10-08 08:07:51+00:00",
+        "updated_at": "2026-10-08 08:07:51+00:00",
+        "version": 1,
+        "application_id": "98",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-08 09:07:51+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "48",
+        "created_at": "2026-10-17 16:35:03+00:00",
+        "updated_at": "2026-10-17 16:35:03+00:00",
+        "version": 1,
+        "application_id": "103",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-17 17:35:03+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "49",
+        "created_at": "2026-10-17 16:35:03+00:00",
+        "updated_at": "2026-10-17 16:35:03+00:00",
+        "version": 1,
+        "application_id": "103",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-17 18:35:03+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "50",
+        "created_at": "2026-11-26 14:19:47+00:00",
+        "updated_at": "2026-11-26 14:19:47+00:00",
+        "version": 1,
+        "application_id": "104",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-26 15:19:47+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "51",
+        "created_at": "2026-11-17 01:58:54+00:00",
+        "updated_at": "2026-11-17 01:58:54+00:00",
+        "version": 1,
+        "application_id": "105",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-17 02:58:54+00:00",
+        "location": "Online",
+        "outcome": "Failed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "52",
+        "created_at": "2026-09-29 18:34:53+00:00",
+        "updated_at": "2026-09-29 18:34:53+00:00",
+        "version": 1,
+        "application_id": "108",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-29 19:34:53+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "53",
+        "created_at": "2026-10-07 13:30:33+00:00",
+        "updated_at": "2026-10-07 13:30:33+00:00",
+        "version": 1,
+        "application_id": "109",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-07 14:30:33+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "54",
+        "created_at": "2026-10-07 13:30:33+00:00",
+        "updated_at": "2026-10-07 13:30:33+00:00",
+        "version": 1,
+        "application_id": "109",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-07 15:30:33+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "55",
+        "created_at": "2026-10-09 08:41:51+00:00",
+        "updated_at": "2026-10-09 08:41:51+00:00",
+        "version": 1,
+        "application_id": "112",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-09 09:41:51+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "56",
+        "created_at": "2026-10-09 08:41:51+00:00",
+        "updated_at": "2026-10-09 08:41:51+00:00",
+        "version": 1,
+        "application_id": "112",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-09 10:41:51+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "57",
+        "created_at": "2026-09-22 15:01:11+00:00",
+        "updated_at": "2026-09-22 15:01:11+00:00",
+        "version": 1,
+        "application_id": "114",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-22 16:01:11+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "58",
+        "created_at": "2026-09-20 21:30:47+00:00",
+        "updated_at": "2026-09-20 21:30:47+00:00",
+        "version": 1,
+        "application_id": "115",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-20 22:30:47+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "59",
+        "created_at": "2026-09-20 21:30:47+00:00",
+        "updated_at": "2026-09-20 21:30:47+00:00",
+        "version": 1,
+        "application_id": "115",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-09-20 23:30:47+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "60",
+        "created_at": "2026-10-19 03:30:03+00:00",
+        "updated_at": "2026-10-19 03:30:03+00:00",
+        "version": 1,
+        "application_id": "117",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-19 04:30:03+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "61",
+        "created_at": "2026-10-23 15:07:18+00:00",
+        "updated_at": "2026-10-23 15:07:18+00:00",
+        "version": 1,
+        "application_id": "118",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-23 16:07:18+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "62",
+        "created_at": "2026-10-23 15:07:18+00:00",
+        "updated_at": "2026-10-23 15:07:18+00:00",
+        "version": 1,
+        "application_id": "118",
+        "round_no": 2,
+        "interview_type": "Video",
+        "scheduled_at": "2026-10-23 17:07:18+00:00",
+        "location": "Online",
+        "outcome": "Passed",
+        "notes": "Synthetic interview"
+      },
+      {
+        "id": "63",
+        "created_at": "2026-11-17 14:42:35+00:00",
+        "updated_at": "2026-11-17 14:42:35+00:00",
+        "version": 1,
+        "application_id": "120",
+        "round_no": 1,
+        "interview_type": "Video",
+        "scheduled_at": "2026-11-17 15:42:35+00:00",
+        "location": "Online",
+        "outcome": "Pending",
+        "notes": "Synthetic interview"
+      }
+    ],
+    "offers": [
+      {
+        "id": "1",
+        "created_at": "2026-10-15 17:33:07+00:00",
+        "updated_at": "2026-10-15 17:33:07+00:00",
+        "version": 1,
+        "application_id": "8",
+        "received_at": "2026-10-15 17:33:07+00:00",
+        "amount": "29000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-29",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "2",
+        "created_at": "2026-10-08 00:50:28+00:00",
+        "updated_at": "2026-10-08 00:50:28+00:00",
+        "version": 1,
+        "application_id": "11",
+        "received_at": "2026-10-08 00:50:28+00:00",
+        "amount": "32000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-22",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "3",
+        "created_at": "2026-09-09 10:46:42+00:00",
+        "updated_at": "2026-09-09 10:46:42+00:00",
+        "version": 1,
+        "application_id": "18",
+        "received_at": "2026-09-09 10:46:42+00:00",
+        "amount": "24000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-09-23",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "4",
+        "created_at": "2026-09-11 22:22:47+00:00",
+        "updated_at": "2026-09-11 22:22:47+00:00",
+        "version": 1,
+        "application_id": "23",
+        "received_at": "2026-09-11 22:22:47+00:00",
+        "amount": "29000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-09-25",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "5",
+        "created_at": "2026-09-25 15:27:20+00:00",
+        "updated_at": "2026-09-25 15:27:20+00:00",
+        "version": 1,
+        "application_id": "28",
+        "received_at": "2026-09-25 15:27:20+00:00",
+        "amount": "34000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-09",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "6",
+        "created_at": "2026-10-16 14:19:23+00:00",
+        "updated_at": "2026-10-16 14:19:23+00:00",
+        "version": 1,
+        "application_id": "31",
+        "received_at": "2026-10-16 14:19:23+00:00",
+        "amount": "22000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-30",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "7",
+        "created_at": "2026-11-01 21:44:01+00:00",
+        "updated_at": "2026-11-01 21:44:01+00:00",
+        "version": 1,
+        "application_id": "34",
+        "received_at": "2026-11-01 21:44:01+00:00",
+        "amount": "25000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-15",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "8",
+        "created_at": "2026-10-27 03:13:53+00:00",
+        "updated_at": "2026-10-27 03:13:53+00:00",
+        "version": 1,
+        "application_id": "37",
+        "received_at": "2026-10-27 03:13:53+00:00",
+        "amount": "28000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-10",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "9",
+        "created_at": "2026-10-25 08:39:03+00:00",
+        "updated_at": "2026-10-25 08:39:03+00:00",
+        "version": 1,
+        "application_id": "49",
+        "received_at": "2026-10-25 08:39:03+00:00",
+        "amount": "25000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-08",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "10",
+        "created_at": "2026-09-12 13:19:48+00:00",
+        "updated_at": "2026-09-12 13:19:48+00:00",
+        "version": 1,
+        "application_id": "61",
+        "received_at": "2026-09-12 13:19:48+00:00",
+        "amount": "22000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-09-26",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "11",
+        "created_at": "2026-11-21 17:30:56+00:00",
+        "updated_at": "2026-11-21 17:30:56+00:00",
+        "version": 1,
+        "application_id": "62",
+        "received_at": "2026-11-21 17:30:56+00:00",
+        "amount": "23000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-12-05",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "12",
+        "created_at": "2026-10-26 23:02:02+00:00",
+        "updated_at": "2026-10-26 23:02:02+00:00",
+        "version": 1,
+        "application_id": "71",
+        "received_at": "2026-10-26 23:02:02+00:00",
+        "amount": "32000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-09",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "13",
+        "created_at": "2026-10-29 05:35:16+00:00",
+        "updated_at": "2026-10-29 05:35:16+00:00",
+        "version": 1,
+        "application_id": "73",
+        "received_at": "2026-10-29 05:35:16+00:00",
+        "amount": "34000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-12",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "14",
+        "created_at": "2026-11-20 08:40:45+00:00",
+        "updated_at": "2026-11-20 08:40:45+00:00",
+        "version": 1,
+        "application_id": "87",
+        "received_at": "2026-11-20 08:40:45+00:00",
+        "amount": "33000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-12-04",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "15",
+        "created_at": "2026-10-28 13:30:30+00:00",
+        "updated_at": "2026-10-28 13:30:30+00:00",
+        "version": 1,
+        "application_id": "93",
+        "received_at": "2026-10-28 13:30:30+00:00",
+        "amount": "24000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-11",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "16",
+        "created_at": "2026-10-09 08:07:51+00:00",
+        "updated_at": "2026-10-09 08:07:51+00:00",
+        "version": 1,
+        "application_id": "98",
+        "received_at": "2026-10-09 08:07:51+00:00",
+        "amount": "29000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-23",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "17",
+        "created_at": "2026-10-10 08:41:51+00:00",
+        "updated_at": "2026-10-10 08:41:51+00:00",
+        "version": 1,
+        "application_id": "112",
+        "received_at": "2026-10-10 08:41:51+00:00",
+        "amount": "28000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-24",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "18",
+        "created_at": "2026-09-21 21:30:47+00:00",
+        "updated_at": "2026-09-21 21:30:47+00:00",
+        "version": 1,
+        "application_id": "115",
+        "received_at": "2026-09-21 21:30:47+00:00",
+        "amount": "31000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-05",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "19",
+        "created_at": "2026-10-24 15:07:18+00:00",
+        "updated_at": "2026-10-24 15:07:18+00:00",
+        "version": 1,
+        "application_id": "118",
+        "received_at": "2026-10-24 15:07:18+00:00",
+        "amount": "34000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-11-07",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      },
+      {
+        "id": "20",
+        "created_at": "2026-09-25 19:17:00+00:00",
+        "updated_at": "2026-09-25 19:17:00+00:00",
+        "version": 1,
+        "application_id": "119",
+        "received_at": "2026-09-25 19:17:00+00:00",
+        "amount": "35000.00",
+        "currency": "HKD",
+        "pay_period": "Monthly",
+        "expires_on": "2026-10-09",
+        "decision": "Pending",
+        "decided_at": null,
+        "notes": "Synthetic offer"
+      }
+    ]
+  }
+}

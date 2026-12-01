@@ -1,0 +1,14 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "cpu": "Apple M5",
+  "memory_bytes": 34359738368,
+  "docker_cpus": 10,
+  "docker_memory_bytes": 8319504384,
+  "postgres_image_digest": "sha256:bb377b7239d2774ac8cc76f481596ce96c5a6b5e9d141f6d0a0ee371a6e7c0f2",
+  "api_workers": 1,
+  "pool_size": 5,
+  "max_overflow": 5,
+  "api_environment": "macOS Python 3.12.16; PostgreSQL Docker",
+  "timing_conditions": "warm cache, normal developer workload; some early load runs overlapped image builds"
+}
