@@ -48,23 +48,31 @@ export default function DashboardPage() {
   const params = useSearchParams();
   const router = useRouter();
   const [revision, setRevision] = useState(0);
-  const end = params.get("trend_end") || today();
+  const currentDate = today();
+  const requestedEnd = params.get("trend_end") || currentDate;
+  const end = requestedEnd > currentDate ? currentDate : requestedEnd;
   const defaultStart = new Date(`${end}T00:00:00Z`);
   if (Number.isNaN(defaultStart.getTime())) {
-    defaultStart.setTime(Date.parse(`${today()}T00:00:00Z`));
+    defaultStart.setTime(Date.parse(`${currentDate}T00:00:00Z`));
   }
   defaultStart.setUTCDate(defaultStart.getUTCDate() - 89);
-  const start =
+  const requestedStart =
     params.get("trend_start") || defaultStart.toISOString().slice(0, 10);
+  const start = requestedStart > currentDate ? currentDate : requestedStart;
+  const createdFrom = params.get("created_from") || "";
+  const createdTo = params.get("created_to") || "";
+  const boundedCreatedFrom =
+    createdFrom > currentDate ? currentDate : createdFrom;
+  const boundedCreatedTo = createdTo > currentDate ? currentDate : createdTo;
   const query = new URLSearchParams({
     candidate_id: candidateId,
     trend_start: start,
     trend_end: end,
   });
-  for (const key of ["created_from", "created_to", "company_id"]) {
-    const value = params.get(key);
-    if (value) query.set(key, value);
-  }
+  if (boundedCreatedFrom) query.set("created_from", boundedCreatedFrom);
+  if (boundedCreatedTo) query.set("created_to", boundedCreatedTo);
+  const companyId = params.get("company_id");
+  if (companyId) query.set("company_id", companyId);
   const { data, error, loading } = useRemote<Dashboard>(
     candidateId ? `/analytics/dashboard?${query}` : null,
     revision,
@@ -133,7 +141,8 @@ export default function DashboardPage() {
             <input
               type="date"
               name="created_from"
-              defaultValue={params.get("created_from") || ""}
+              max={currentDate}
+              defaultValue={boundedCreatedFrom}
             />
           </label>
           <label>
@@ -141,7 +150,8 @@ export default function DashboardPage() {
             <input
               type="date"
               name="created_to"
-              defaultValue={params.get("created_to") || ""}
+              max={currentDate}
+              defaultValue={boundedCreatedTo}
             />
           </label>
           <label>
@@ -154,12 +164,19 @@ export default function DashboardPage() {
               type="date"
               required
               name="trend_start"
+              max={currentDate}
               defaultValue={start}
             />
           </label>
           <label>
             Trend to
-            <input type="date" required name="trend_end" defaultValue={end} />
+            <input
+              type="date"
+              required
+              name="trend_end"
+              max={currentDate}
+              defaultValue={end}
+            />
           </label>
           <button>Update view</button>
         </form>
