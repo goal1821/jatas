@@ -79,9 +79,9 @@ export function ResourceManager({ resource }: { resource: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const [revision, setRevision] = useState(0);
-  const [editing, setEditing] = useState<Row | "new" | null>(null);
+  const [editing, setEditing] = useState<Row | "new" | null>(() => search.get("new") === "1" ? "new" : null);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false);\n  const [view, setView] = useState<"table" | "board">("table");
   const request = new URLSearchParams();
   for (const key of [
     "q",
@@ -263,12 +263,20 @@ export function ResourceManager({ resource }: { resource: string }) {
           </label>
           <button type="submit">Apply filters</button>
         </form>
+        {resource === "applications" && (
+          <div className="view-switch" role="group" aria-label="Application view">
+            <button type="button" aria-pressed={view === "table"} className={view === "table" ? "selected" : ""} onClick={() => setView("table")}>Table</button>
+            <button type="button" aria-pressed={view === "board"} className={view === "board" ? "selected" : ""} onClick={() => setView("board")}>Board</button>
+            <span>Showing this page of {data?.total ?? 0} matching applications</span>
+          </div>
+        )}
         {loading ? (
           <div className="loading" role="status">
             Loading {title.toLowerCase()}…
           </div>
         ) : data?.items.length ? (
           <>
+            {resource !== "applications" || view === "table" ? (
             <div className="table-wrap">
               <table>
                 <thead>
@@ -385,8 +393,31 @@ export function ResourceManager({ resource }: { resource: string }) {
                     );
                   })}
                 </tbody>
-              </table>
-            </div>
+            ) : (
+              <div className="kanban-wrap" aria-label="Applications by status">
+                {["Draft", "Applied", "Screening", "Interview", "Offer", "Rejected", "Withdrawn"].map((status) => {
+                  const cards = data.items.filter((item) => item.status === status);
+                  return (
+                    <section className="kanban-column" key={status}>
+                      <header><span>{status}</span><strong>{cards.length}</strong></header>
+                      {cards.length ? cards.map((row) => {
+                        const job = row.job as { title: string } | undefined;
+                        const company = row.company as { name: string } | undefined;
+                        return (
+                          <article className="kanban-card" key={row.id}>
+                            <StatusBadge status={status} />
+                            <strong>{job?.title || "Untitled role"}</strong>
+                            <span>{company?.name || "Company"}</span>
+                            <small>Applied {dateTime(row.applied_at as string)}</small>
+                            <Link className="button" href={applicationHref(row.id, candidateId)}>Open & update</Link>
+                          </article>
+                        );
+                      }) : <p className="kanban-empty">No applications on this page</p>}
+                    </section>
+                  );
+                })}
+              </div>
+            )}
             <footer className="pagination">
               <span>
                 {data.total.toLocaleString()} records · Page {data.page}
