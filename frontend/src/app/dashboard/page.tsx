@@ -100,9 +100,9 @@ export default function DashboardPage() {
       >
         <Link
           className="button primary"
-          href={`/applications?candidate_id=${candidateId}`}
+          href={`/applications?candidate_id=${candidateId}&new=1`}
         >
-          Manage applications
+          + New application
         </Link>
       </PageHeading>
       <section className="panel">
