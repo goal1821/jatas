@@ -2,9 +2,9 @@
 
 Job Application Tracking and Analytics System 是一个以 PostgreSQL 为中心的全栈求职申请管理系统，支持候选人、公司、职位、申请、面试、Offer 和仪表盘分析。
 
-公开访问入口为 [在线交互演示](https://goal1821.github.io/jatas/)，项目源码见 [GitHub 仓库](https://github.com/goal1821/jatas)。
+项目源码与本次独立 UI/UX 优化分支位于[个人 Fork](https://github.com/winne-wang0505/jatas/tree/ui-optimization)。当前独立预览为 [JATAS UI 优化演示](https://winne-wang0505.github.io/jatas/preview/)，原始小组仓库与其 Pages 站点不由此分支部署或覆盖。
 
-在线演示使用合成数据，修改保存在当前浏览器，每位访问者可独立体验新建、状态流转、面试、Offer 和分析。顶部提供 Reset demo。完整 PostgreSQL 版本按下文 Docker 步骤运行。
+预览使用浏览器内合成数据，每位访问者的数据保存在本机浏览器；顶部可通过 Reset demo 恢复样例。完整 PostgreSQL 版本按下文 Docker 步骤运行。
 
 前端使用 Next.js、React、TypeScript、Tailwind CSS 和 Recharts。后端使用 FastAPI、Pydantic、SQLAlchemy 与 Psycopg。数据库版本为 PostgreSQL 17，迁移由 Alembic 管理。
 
@@ -27,13 +27,21 @@ docker compose up -d api web
 
 日常重启执行 `docker compose up -d api web`，数据保存在 `pgdata` 卷。种子脚本会验证已存在数据，相同且完整的数据集可以重复调用，修改过的数据集会要求使用空数据库。
 
+## UI/UX 工作区
+
+- Overview 将四项真实 API 指标放在筛选栏之前；常用趋势日期快捷选项只控制活动趋势，创建日期和公司筛选控制 cohort 快照。导航与常用操作使用轻量 Lucide 风格线性 SVG 图标，不增加运行时依赖。
+- Application Insights 只展示 Dashboard API 返回的数量与转化率，不推断未返回的结论。图表提示、空数据提示和加载骨架帮助区分真实零值与等待状态。
+- Applications 支持 Table 与 Board 切换。Board 按七种现有状态分列，卡片只来自当前 API 分页；使用页脚翻页浏览其余结果。进入详情后，通过 Next status 提交服务端提供的合法状态转换。
+- 详情页的 Recorded progress 与 Timeline 仅显示状态历史 API 中实际记录的阶段；跳过的阶段不会被补成完成状态。面试和 Offer 仍通过现有 API / Demo Adapter 编辑。
+- 公开演示保留 Reset demo。完整数据库版继续用 Docker Compose 连接原 PostgreSQL 与 API。
+
 ## 使用流程
 
 1. 在 Candidates 建立候选人，在 Companies 和 Job listings 维护公司与岗位。
-2. 在 Applications 点击 New application，搜索职位并建立 Draft。
-3. 进入申请详情，通过 Update status 记录投递或阶段进展。
-4. 添加多轮面试或 Offer，系统同时维护当前状态和历史记录。
-5. 在 Overview 查看当前状态、历史阶段覆盖、转化率、投递趋势和已完成阶段耗时。
+2. 在 Applications 点击 New application，搜索职位并建立 Draft；用 Table / Board 切换浏览方式。
+3. 进入申请详情，通过 Update status 选择服务端允许的下一状态。
+4. 添加多轮面试或 Offer，详情中的 Recorded progress / Timeline 显示已保存的历史记录。
+5. 在 Overview 使用趋势日期快捷项和 cohort 高级筛选查看 KPI、转化率、趋势及阶段耗时。
 
 Application 与 Candidate、Job 的组合唯一。Offer、Rejected、Withdrawn 为申请终态。Offer 的接受、拒绝或过期在 Offer 详情记录。删除面试和 Offer 详情保留阶段历史，删除申请会级联删除该申请的子记录。
 
@@ -58,26 +66,37 @@ Application 与 Candidate、Job 的组合唯一。Offer、Rejected、Withdrawn �
 
 实现与检查结果见 [验收记录](docs/verification.md)，实测数据见 [性能评估](evaluation/README.md)。
 
-## 测试
+## 测试与视觉验收
 
-先建立独立测试数据库，然后运行测试。
+完整数据库版的 Playwright E2E 使用单独的 Compose project、测试端口及项目专属数据库卷。运行公开演示 E2E 时也应使用隔离的浏览器存储，不要连接真实业务数据库。
 
 ```bash
-docker compose run --rm api python -m scripts.manage_database --database test --create --migrate
-docker compose run --rm api pytest -q
-docker compose run --rm web npm run typecheck
-docker compose run --rm web npm run build
-docker compose run --rm web npm run test:e2e
-docker compose run --rm api python -m scripts.validate_data --database runtime
+cd frontend
+npm ci
+npm run typecheck
+npm run build
+cd ..
+
+export DB_HOST_PORT=65432 API_HOST_PORT=18000 WEB_HOST_PORT=13000
+
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml up -d db
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml run --rm migrate
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml run --rm seed --profile demo --seed 42
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml up -d --build api web
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml exec -T web npm run test:e2e
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml run --rm api python -m scripts.validate_data --database runtime
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml down --volumes --remove-orphans
 ```
 
-Playwright 使用运行中的 web 和 api，创建独立候选人和岗位验证生命周期，结束后清理本次创建的记录。测试镜像已包含 Chromium。PostgreSQL 测试每例清理 `jatas_test`，测试连接串必须指向该数据库。
+公开演示回归由 GitHub Actions 在 Fork 的 `main` + `ui-optimization` 静态站点副本中运行；完整数据库 E2E 使用 Compose 项目 `jatas-ui-e2e-<run_id>`、65432/18000/13000 端口和独立卷。
+
+Playwright 使用运行中的 web 和 api，创建独立候选人和岗位验证生命周期，结束后清理本次创建的记录。测试镜像已包含 Chromium。PostgreSQL 测试每例清理 `jatas_test`，测试连接串必须指向该数据库。个人 Fork 的 [Deploy isolated UI preview 工作流](https://github.com/winne-wang0505/jatas/actions/workflows/deploy-ui-preview.yml) 会执行预览构建、公开演示 E2E 和全栈 E2E，并上传优化前（Fork main）/优化后（ui-optimization）的桌面与移动端截图对比 artifact。
 
 黄金样例可在测试库重建后导入。
 
 ```bash
-docker compose run --rm api python -m scripts.manage_database --database test --recreate --migrate --confirm-database jatas_test
-docker compose run --rm api python -m scripts.seed --database test --profile golden
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml run --rm api python -m scripts.manage_database --database test --recreate --migrate --confirm-database jatas_test
+docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml run --rm api python -m scripts.seed --database test --profile golden
 ```
 
 黄金样例包含 8 份申请和 25 条历史，状态分布为 `1,1,1,1,2,1,1`，面试率 3/7，Offer 率 2/7，面试到 Offer 转化率 1/3，四种已完成阶段的平均时长均为 24 小时。
@@ -133,7 +152,7 @@ npm run dev
 NEXT_PUBLIC_BASE_PATH=/jatas npm run build:pages
 ```
 
-输出在 `frontend/public-demo/out`，部署到 `gh-pages` 分支根目录并包含 `.nojekyll`。GitHub 仓库 Settings → Pages 的发布源为该分支。在线演示详情使用 `/application/?id=...`，完整版本继续支持 `/applications/{id}`。
+输出在 `frontend/public-demo/out`。个人 Fork 的 `ui-optimization` 分支由 `.github/workflows/deploy-ui-preview.yml` 单独构建：Fork `main` 内容放在个人 Pages 站点根路径，优化版放在 `/preview/`；Workflow 只发布个人 Fork 的 Pages，不会更改上游仓库或其线上页面。在线演示详情使用 `/application/?id=...`，完整版本继续支持 `/applications/{id}`。
 
 本地测试将 TEST_DATABASE_URL 设为回环地址 55432 的 jatas_test，实验同理配置 BENCHMARK_DATABASE_URL 与 BENCHMARK_API_URL。前端默认将 API 转发到 127.0.0.1:8000。修改 API 后，从 backend 导出 OpenAPI 并重新生成类型。
 

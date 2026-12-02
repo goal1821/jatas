@@ -25,6 +25,7 @@ import {
 } from "@/lib/api";
 import {
   ErrorNotice,
+  Icon,
   PageHeading,
   StatusBadge,
   useRemote,
@@ -110,9 +111,49 @@ export default function DashboardPage() {
           className="button primary"
           href={`/applications?candidate_id=${candidateId}&new=1`}
         >
-          + New application
+          <Icon name="plus" size={16} /> New application
         </Link>
       </PageHeading>
+      {data && (
+          <div className="metrics">
+            <article className="metric">
+              <div className="metric-label">Total applications</div>
+              <div className="metric-value">
+                {data.summary.total_applications.toLocaleString()}
+              </div>
+              <div className="metric-note">
+                {data.summary.submitted_count} submitted · Includes drafts
+              </div>
+            </article>
+            {[
+              ["Interview rate", "interview_rate"],
+              ["Offer rate", "offer_rate"],
+              ["Interview to offer", "interview_to_offer_rate"],
+            ].map(([name, key]) => (
+              <article className="metric" key={key}>
+                <div className="metric-label">{name}</div>
+                <div className="metric-value">
+                  {formatRate(data.rates[key].value)}
+                </div>
+                <div className="metric-note">
+                  {data.rates[key].numerator} / {data.rates[key].denominator}{" "}
+                  applications
+                </div>
+              </article>
+            ))}
+          </div>
+      )}
+      {loading && !data && (
+        <div className="metrics skeleton-metrics" role="status" aria-label="Loading dashboard metrics">
+          {[0, 1, 2, 3].map((item) => (
+            <article className="metric metric-skeleton" key={item} aria-hidden="true">
+              <span className="skeleton-line skeleton-short" />
+              <span className="skeleton-line skeleton-value" />
+              <span className="skeleton-line skeleton-note" />
+            </article>
+          ))}
+        </div>
+      )}
       <section className="panel">
         <div className="preset-bar" aria-label="Trend date presets">
           <span>Trend window</span>
@@ -216,9 +257,9 @@ export default function DashboardPage() {
           retry={() => setRevision((value) => value + 1)}
         />
       )}
-      {loading && (
-        <div className="loading" role="status">
-          Calculating your application insights…
+      {loading && data && (
+        <div className="loading refresh-status" role="status">
+          Refreshing dashboard data…
         </div>
       )}
       {!candidateId && (
@@ -232,35 +273,8 @@ export default function DashboardPage() {
       )}
       {data && (
         <>
-          <div className="metrics">
-            <article className="metric">
-              <div className="metric-label">Total applications</div>
-              <div className="metric-value">
-                {data.summary.total_applications.toLocaleString()}
-              </div>
-              <div className="metric-note">
-                {data.summary.submitted_count} submitted · Includes drafts
-              </div>
-            </article>
-            {[
-              ["Interview rate", "interview_rate"],
-              ["Offer rate", "offer_rate"],
-              ["Interview to offer", "interview_to_offer_rate"],
-            ].map(([name, key]) => (
-              <article className="metric" key={key}>
-                <div className="metric-label">{name}</div>
-                <div className="metric-value">
-                  {formatRate(data.rates[key].value)}
-                </div>
-                <div className="metric-note">
-                  {data.rates[key].numerator} / {data.rates[key].denominator}{" "}
-                  applications
-                </div>
-              </article>
-            ))}
-          </div>
           <section className="insight-strip" aria-label="Application insights">
-            <div className="insight-icon" aria-hidden="true">✦</div>
+            <div className="insight-icon" aria-hidden="true"><Icon name="sparkles" size={18} /></div>
             <div>
               <strong>Search snapshot</strong>
               <p>{data.summary.submitted_count} submitted applications in this cohort; trend activity spans {start} to {end}.</p>
@@ -324,7 +338,11 @@ export default function DashboardPage() {
                       axisLine={false}
                       tickLine={false}
                     />
-                    <Tooltip />
+                    <Tooltip
+                      labelFormatter={(value) => `Date ${value}`}
+                      formatter={(value) => [`${value} applications`, "Submitted"]}
+                      contentStyle={{ borderRadius: 10, borderColor: "#dce8e5", boxShadow: "0 8px 24px #18383b18", fontSize: 12 }}
+                    />
                     <Area
                       type="monotone"
                       dataKey="count"
@@ -335,6 +353,9 @@ export default function DashboardPage() {
                     />
                   </AreaChart>
                 </ResponsiveContainer>
+                {data.submission_trend.every((item) => item.count === 0) && (
+                  <p className="chart-empty-note">No submission activity in this trend window.</p>
+                )}
               </div>
             </section>
             <section className="panel">
@@ -368,7 +389,11 @@ export default function DashboardPage() {
                       tickLine={false}
                       axisLine={false}
                     />
-                    <Tooltip />
+                    <Tooltip
+                      labelFormatter={(value) => String(value)}
+                      formatter={(value) => [`${value} applications`, "Current pipeline"]}
+                      contentStyle={{ borderRadius: 10, borderColor: "#dce8e5", boxShadow: "0 8px 24px #18383b18", fontSize: 12 }}
+                    />
                     <Bar
                       dataKey="count"
                       name="Applications"
@@ -382,6 +407,9 @@ export default function DashboardPage() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              {data.status_distribution.every((item) => item.count === 0) && (
+                <p className="chart-empty-note">No applications in this cohort yet.</p>
+              )}
               <div className="legend-grid">
                 {data.status_distribution.map((item) => (
                   <span key={item.status}>
@@ -400,6 +428,9 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div className="panel-body">
+                {data.stage_reach.every((item) => item.count === 0) && (
+                  <p className="chart-empty-note">No historical stage activity in this cohort yet.</p>
+                )}
                 {data.stage_reach.map((item) => (
                   <div
                     key={item.stage}

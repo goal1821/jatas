@@ -32,7 +32,7 @@ services:
         condition: service_completed_successfully
   api:
     <<: *backend
-    ports: ["127.0.0.1:8000:8000"]
+    ports: ["127.0.0.1:${API_HOST_PORT:-8000}:8000"]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -46,7 +46,7 @@ services:
       context: ./frontend
       args:
         API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:8000}
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["127.0.0.1:${WEB_HOST_PORT:-3000}:3000"]
     environment:
       PLAYWRIGHT_BASE_URL: http://web:3000
     depends_on:

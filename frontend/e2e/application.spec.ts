@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+function hongKongToday() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Hong_Kong",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
+
 test("create an application, record progress, and verify dashboard", async ({
   page,
 }) => {
@@ -23,7 +34,20 @@ test("create an application, record progress, and verify dashboard", async ({
   ).json();
   let applicationId: string | undefined;
   try {
+    const currentDate = hongKongToday();
+    await page.goto(
+      `/dashboard?candidate_id=${candidate.id}&created_from=2999-12-31&created_to=2999-12-31`,
+    );
+    const createdFrom = page.getByLabel("Created from", { exact: true });
+    await expect(createdFrom).toHaveAttribute("max", currentDate);
+    await expect(createdFrom).toHaveValue(currentDate);
+    await createdFrom.fill("2999-12-31");
+    await expect(createdFrom).toHaveValue(currentDate);
+
     await page.goto(`/applications?candidate_id=${candidate.id}`);
+    await page.getByRole("button", { name: "Board", exact: true }).click();
+    await expect(page.locator(".kanban-column")).toHaveCount(7);
+    await page.getByRole("button", { name: "Table", exact: true }).click();
     await page
       .getByRole("button", { name: "New application", exact: true })
       .click();

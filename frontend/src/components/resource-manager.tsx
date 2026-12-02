@@ -7,6 +7,7 @@ import { api, applicationHref, dateTime, type Page } from "@/lib/api";
 import { RecordForm, CompanyFilter, type Field, type Row } from "./forms";
 import {
   ErrorNotice,
+  Icon,
   PageHeading,
   StatusBadge,
   useRemote,
@@ -50,6 +51,13 @@ const fields: Record<string, Field[]> = {
     { key: "notes", label: "Notes", type: "textarea" },
   ],
 };
+function createdApplicationHref(id: string, candidateId: string) {
+  const [path, query = ""] = applicationHref(id, candidateId).split("?");
+  const params = new URLSearchParams(query);
+  params.set("created", "1");
+  return `${path}?${params}`;
+}
+
 const info: Record<string, [string, string, string]> = {
   applications: [
     "Applications",
@@ -81,6 +89,7 @@ export function ResourceManager({ resource }: { resource: string }) {
   const [revision, setRevision] = useState(0);
   const [editing, setEditing] = useState<Row | "new" | null>(() => search.get("new") === "1" ? "new" : null);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<"table" | "board">("table");
   const request = new URLSearchParams();
@@ -142,6 +151,7 @@ export function ResourceManager({ resource }: { resource: string }) {
       });
       setRevision((value) => value + 1);
       refreshCandidates();
+      setSuccess("Record deleted successfully.");
     } catch (error) {
       setError((error as Error).message);
     } finally {
@@ -157,7 +167,7 @@ export function ResourceManager({ resource }: { resource: string }) {
         method: "POST",
         body: JSON.stringify({ candidate_id: candidateId, job_id: row.id }),
       });
-      router.push(applicationHref(result.id, candidateId));
+      router.push(createdApplicationHref(result.id, candidateId));
     } catch (error) {
       setError((error as Error).message);
     } finally {
@@ -172,9 +182,16 @@ export function ResourceManager({ resource }: { resource: string }) {
           disabled={resource === "applications" && !candidateId}
           onClick={() => setEditing("new")}
         >
+          <Icon name="plus" size={16} />
           {createLabel}
         </button>
       </PageHeading>
+      {success && (
+        <div className="toast" role="status" aria-live="polite">
+          <span>{success}</span>
+          <button type="button" aria-label="Dismiss success message" onClick={() => setSuccess("")}>×</button>
+        </div>
+      )}
       {(error || loadError) && (
         <ErrorNotice
           message={error || loadError}
@@ -266,14 +283,14 @@ export function ResourceManager({ resource }: { resource: string }) {
         </form>
         {resource === "applications" && (
           <div className="view-switch" role="group" aria-label="Application view">
-            <button type="button" aria-pressed={view === "table"} className={view === "table" ? "selected" : ""} onClick={() => setView("table")}>Table</button>
-            <button type="button" aria-pressed={view === "board"} className={view === "board" ? "selected" : ""} onClick={() => setView("board")}>Board</button>
-            <span>Showing this page of {data?.total ?? 0} matching applications</span>
+            <button type="button" aria-pressed={view === "table"} className={view === "table" ? "selected" : ""} onClick={() => setView("table")}><Icon name="table" size={15} />Table</button>
+            <button type="button" aria-pressed={view === "board"} className={view === "board" ? "selected" : ""} onClick={() => setView("board")}><Icon name="board" size={15} />Board</button>
+            <span>Showing page {data?.page ?? 1} · {data?.total ?? 0} matching applications; use pagination to browse all</span>
           </div>
         )}
         {loading ? (
-          <div className="loading" role="status">
-            Loading {title.toLowerCase()}…
+          <div className="record-skeletons" role="status" aria-label={`Loading ${title.toLowerCase()}`}>
+            {[0, 1, 2, 3].map((item) => <div className="record-skeleton" key={item} aria-hidden="true" />)}
           </div>
         ) : data?.items.length ? (
           <>
@@ -402,7 +419,7 @@ export function ResourceManager({ resource }: { resource: string }) {
                   const cards = data.items.filter((item) => item.status === status);
                   return (
                     <section className="kanban-column" key={status}>
-                      <header><span>{status}</span><strong>{cards.length}</strong></header>
+                      <header><h2>{status}</h2><strong>{cards.length}</strong></header>
                       {cards.length ? cards.map((row) => {
                         const job = row.job as { title: string } | undefined;
                         const company = row.company as { name: string } | undefined;
@@ -411,8 +428,8 @@ export function ResourceManager({ resource }: { resource: string }) {
                             <StatusBadge status={status} />
                             <strong>{job?.title || "Untitled role"}</strong>
                             <span>{company?.name || "Company"}</span>
-                            <small>Applied {dateTime(row.applied_at as string)}</small>
-                            <Link className="button" href={applicationHref(row.id, candidateId)}>Open & update</Link>
+                            <small>Applied {dateTime(row.applied_at as string | null | undefined)}</small>
+                            <Link className="button" href={applicationHref(row.id, candidateId)}><Icon name="arrow" size={14} />Open & update</Link>
                           </article>
                         );
                       }) : <p className="kanban-empty">No applications on this page</p>}
@@ -497,8 +514,9 @@ export function ResourceManager({ resource }: { resource: string }) {
             );
             setRevision((value) => value + 1);
             refreshCandidates();
+            setSuccess(editing === "new" ? "Record created successfully." : "Changes saved successfully.");
             if (resource === "applications")
-              router.push(applicationHref(result.id, candidateId));
+              router.push(createdApplicationHref(result.id, candidateId));
           }}
         />
       )}

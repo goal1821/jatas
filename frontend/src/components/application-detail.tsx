@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import {
   api,
@@ -15,6 +15,7 @@ import {
 import { RecordForm, type Field, type Row } from "@/components/forms";
 import {
   ErrorNotice,
+  Icon,
   PageHeading,
   StatusBadge,
   useRemote,
@@ -88,10 +89,14 @@ type Editing = {
 export default function ApplicationDetail({ id }: { id: string }) {
   const { candidateId } = useWorkspace();
   const router = useRouter();
+  const params = useSearchParams();
   const [revision, setRevision] = useState(0);
   const [freshVersion, setFreshVersion] = useState<number | null>(null);
   const [editing, setEditing] = useState<Editing | null>(null);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState(() =>
+    params.get("created") === "1" ? "Application created successfully." : "",
+  );
   const [busy, setBusy] = useState(false);
   const [target, setTarget] = useState("");
   const application = useRemote<Application>(`/applications/${id}`, revision);
@@ -104,6 +109,9 @@ export default function ApplicationDetail({ id }: { id: string }) {
     revision,
   );
   const record = application.data;
+  const stageHistory = [...(history.data ?? [])].sort(
+    (left, right) => left.sequence_no - right.sequence_no,
+  );
   const offers = useRemote<Page<Offer>>(
     record
       ? `/offers?candidate_id=${record.candidate_id}&application_id=${id}`
@@ -127,6 +135,7 @@ export default function ApplicationDetail({ id }: { id: string }) {
         }),
       });
       setTarget("");
+      setSuccess("Application status updated.");
       reload();
     } catch (error) {
       setError((error as Error).message);
@@ -154,7 +163,10 @@ export default function ApplicationDetail({ id }: { id: string }) {
       await api(path, { method: "DELETE" });
       if (kind === "application")
         router.push(`/applications?candidate_id=${record.candidate_id}`);
-      else reload();
+      else {
+        setSuccess(`${kind === "interview" ? "Interview" : "Offer"} details deleted.`);
+        reload();
+      }
     } catch (error) {
       setError((error as Error).message);
     } finally {
@@ -165,8 +177,11 @@ export default function ApplicationDetail({ id }: { id: string }) {
     return <ErrorNotice message={application.error} retry={reload} />;
   if (!record)
     return (
-      <div className="loading" role="status">
-        Loading application…
+      <div className="detail-skeleton" role="status" aria-label="Loading application details">
+        <div className="skeleton-line skeleton-title" />
+        <div className="skeleton-line skeleton-short" />
+        <div className="skeleton-panel" />
+        <div className="skeleton-panel" />
       </div>
     );
   const offer = offers.data?.items[0];
@@ -212,11 +227,46 @@ export default function ApplicationDetail({ id }: { id: string }) {
       >
         <StatusBadge status={record.status} />
       </PageHeading>
+      {success && (
+        <div className="toast" role="status" aria-live="polite">
+          <span>{success}</span>
+          <button type="button" aria-label="Dismiss success message" onClick={() => setSuccess("")}>×</button>
+        </div>
+      )}
       {[error, history.error, interviews.error, offers.error]
         .filter(Boolean)
         .map((message, index) => (
           <ErrorNotice key={index} message={message} retry={reload} />
         ))}
+      <section className="panel progress-panel" aria-labelledby="progress-heading">
+        <div className="panel-head">
+          <div>
+            <h2 id="progress-heading">Recorded progress</h2>
+            <p>Only stages saved in the application history are shown. Skipped stages stay unmarked.</p>
+          </div>
+          <span className="status">{stageHistory.length} recorded {stageHistory.length === 1 ? "stage" : "stages"}</span>
+        </div>
+        {history.loading ? (
+          <div className="record-skeletons" role="status" aria-label="Loading stage history">
+            <div className="record-skeleton" />
+          </div>
+        ) : stageHistory.length ? (
+          <ol className="stage-path">
+            {stageHistory.map((item, index) => (
+              <li key={item.id}>
+                <span className="stage-sequence">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <StatusBadge status={item.to_status} />
+                  <small>{dateTime(item.occurred_at)}</small>
+                </div>
+                {index < stageHistory.length - 1 && <Icon name="arrow" size={16} />}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div className="empty compact-empty">No recorded stage history is available.</div>
+        )}
+      </section>
       <div className="detail-grid">
         <div>
           <section className="panel">
@@ -241,7 +291,7 @@ export default function ApplicationDetail({ id }: { id: string }) {
                 disabled={!target || busy}
                 onClick={changeStatus}
               >
-                Update status
+                <Icon name="arrow" size={15} /> Update status
               </button>
               <button
                 disabled={busy}
@@ -398,7 +448,7 @@ export default function ApplicationDetail({ id }: { id: string }) {
               </div>
             </div>
             <ol className="timeline">
-              {history.data?.map((item) => (
+              {stageHistory.map((item) => (
                 <li key={item.id}>
                   <strong>{item.to_status}</strong>
                   <small>{dateTime(item.occurred_at)}</small>
@@ -471,6 +521,7 @@ export default function ApplicationDetail({ id }: { id: string }) {
                 editing.kind === "notes" || editing.row ? "PATCH" : "POST",
               body: JSON.stringify(body),
             });
+            setSuccess(`${editing.kind === "notes" ? "Application" : editing.kind === "interview" ? "Interview" : "Offer"} details saved.`);
             reload();
           }}
         />

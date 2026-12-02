@@ -25,6 +25,56 @@ type Workspace = {
 };
 const Context = createContext<Workspace | null>(null);
 
+type IconName =
+  | "overview"
+  | "applications"
+  | "jobs"
+  | "companies"
+  | "candidates"
+  | "plus"
+  | "sparkles"
+  | "arrow"
+  | "table"
+  | "board";
+
+export function Icon({
+  name,
+  size = 18,
+}: {
+  name: IconName;
+  size?: number;
+}) {
+  const icon: Record<IconName, ReactNode> = {
+    overview: <><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="5" rx="1.5" /><rect x="13" y="10" width="8" height="11" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /></>,
+    applications: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></>,
+    jobs: <><rect x="4" y="4" width="16" height="17" rx="2" /><path d="M9 4V2h6v2M8 9h8M8 13h8M8 17h5" /></>,
+    companies: <><path d="M3 21h18M5 21V5l8-3v19M13 8h6v13M8 7h2M8 11h2M8 15h2M16 12h1M16 16h1" /></>,
+    candidates: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+    plus: <><path d="M12 5v14M5 12h14" /></>,
+    sparkles: <><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" /><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1L19 14Z" /></>,
+    arrow: <><path d="M5 12h14M12 5l7 7-7 7" /></>,
+    table: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 10v10M15 10v10" /></>,
+    board: <><rect x="3" y="4" width="5" height="16" rx="1.5" /><rect x="10" y="4" width="5" height="10" rx="1.5" /><rect x="17" y="4" width="5" height="13" rx="1.5" /></>,
+  };
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="ui-icon"
+    >
+      {icon[name]}
+    </svg>
+  );
+}
+
 export function useWorkspace() {
   const value = useContext(Context);
   if (!value) throw new Error("Workspace provider missing");
@@ -107,12 +157,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         : pathname;
     router.push(`${destination}?${next}`);
   }
-  const navigation = [
-    ["/dashboard", "Overview"],
-    ["/applications", "Applications"],
-    ["/jobs", "Job listings"],
-    ["/companies", "Companies"],
-    ["/candidates", "Candidates"],
+  const navigation: Array<[string, string, IconName]> = [
+    ["/dashboard", "Overview", "overview"],
+    ["/applications", "Applications", "applications"],
+    ["/jobs", "Job listings", "jobs"],
+    ["/companies", "Companies", "companies"],
+    ["/candidates", "Candidates", "candidates"],
   ];
   return (
     <Context.Provider
@@ -135,13 +185,15 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
             </span>
           </Link>
           <nav aria-label="Main navigation">
-            {navigation.map(([href, label]) => (
+            {navigation.map(([href, label, icon]) => (
               <Link
                 key={href}
                 className={pathname.startsWith(href) ? "active" : ""}
+                aria-current={pathname.startsWith(href) ? "page" : undefined}
                 href={`${href}?candidate_id=${candidateId}`}
               >
-                {label}
+                <Icon name={icon} size={17} />
+                <span>{label}</span>
               </Link>
             ))}
           </nav>
@@ -173,7 +225,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
               <span>Interactive demo · changes are saved in this browser</span>
               <div>
                 <a
-                  href="https://github.com/goal1821/jatas"
+                  href="https://github.com/winne-wang0505/jatas/tree/ui-optimization"
                   target="_blank"
                   rel="noreferrer"
                 >
