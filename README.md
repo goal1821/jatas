@@ -66,6 +66,8 @@ Application 与 Candidate、Job 的组合唯一。Offer、Rejected、Withdrawn �
 
 实现与检查结果见 [验收记录](docs/verification.md)，实测数据见 [性能评估](evaluation/README.md)。
 
+本次 UI/UX 优化前后差异、调整内容与使用收益见[优化说明](docs/ui-ux-redesign.md)。
+
 ## 测试与视觉验收
 
 完整数据库版的 Playwright E2E 使用单独的 Compose project、测试端口及项目专属数据库卷。运行公开演示 E2E 时也应使用隔离的浏览器存储，不要连接真实业务数据库。
