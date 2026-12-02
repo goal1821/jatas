@@ -48,7 +48,7 @@ test("public demo supports new records, application progress and persistent insi
   await expect(currentCandidate).toHaveValue(candidateId!);
   await page.getByRole("link", { name: "Applications", exact: true }).click();
   await page.getByRole("button", { name: "Board", exact: true }).click();
-  await expect(page.locator(".pagination")).toBeVisible();
+  await expect(page.locator(".kanban-wrap")).toBeVisible();
   await expect(page.locator(".kanban-column")).toHaveCount(7);
   await page.getByRole("button", { name: "Table", exact: true }).click();
   await page
