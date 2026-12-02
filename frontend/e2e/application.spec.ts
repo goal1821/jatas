@@ -81,7 +81,7 @@ test("create an application, record progress, and verify dashboard", async ({
       page.getByRole("button", { name: "Edit offer", exact: true }),
     ).toBeVisible();
     await page.getByRole("link", { name: "Overview", exact: true }).click();
-    await expect(page.getByText("100.0%", { exact: true })).toHaveCount(3);
+    await expect(page.locator(".metrics .metric-value").filter({ hasText: "100.0%" })).toHaveCount(3);
     await expect(
       page.getByRole("heading", { name: "Current pipeline" }),
     ).toBeVisible();

@@ -81,7 +81,7 @@ test("public demo supports new records, application progress and persistent insi
     page.getByRole("button", { name: "Edit offer", exact: true }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Overview", exact: true }).click();
-  await expect(page.getByText("100.0%", { exact: true })).toHaveCount(3);
+  await expect(page.locator(".metrics .metric-value").filter({ hasText: "100.0%" })).toHaveCount(3);
   await expect(
     page.getByText("Interactive demo · changes are saved in this browser", {
       exact: true,
