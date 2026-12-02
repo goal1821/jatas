@@ -394,6 +394,8 @@ export function ResourceManager({ resource }: { resource: string }) {
                     );
                   })}
                 </tbody>
+              </table>
+            </div>
             ) : (
               <div className="kanban-wrap" aria-label="Applications by status">
                 {["Draft", "Applied", "Screening", "Interview", "Offer", "Rejected", "Withdrawn"].map((status) => {
