@@ -292,7 +292,7 @@ export function ResourceManager({ resource }: { resource: string }) {
           <div className="record-skeletons" role="status" aria-label={`Loading ${title.toLowerCase()}`}>
             {[0, 1, 2, 3].map((item) => <div className="record-skeleton" key={item} aria-hidden="true" />)}
           </div>
-        ) : data?.items.length ? (
+        ) : data && (data.items.length > 0 || (resource === "applications" && view === "board")) ? (
           <>
             {resource !== "applications" || view === "table" ? (
             <div className="table-wrap">
@@ -418,8 +418,8 @@ export function ResourceManager({ resource }: { resource: string }) {
                 {["Draft", "Applied", "Screening", "Interview", "Offer", "Rejected", "Withdrawn"].map((status) => {
                   const cards = data.items.filter((item) => item.status === status);
                   return (
-                    <section className="kanban-column" key={status}>
-                      <header><h2>{status}</h2><strong>{cards.length}</strong></header>
+                    <section className="kanban-column" key={status} aria-labelledby={`kanban-${status.toLowerCase()}`}>
+                      <header><h2 id={`kanban-${status.toLowerCase()}`}>{status}</h2><strong>{cards.length}</strong></header>
                       {cards.length ? cards.map((row) => {
                         const job = row.job as { title: string } | undefined;
                         const company = row.company as { name: string } | undefined;
@@ -432,7 +432,7 @@ export function ResourceManager({ resource }: { resource: string }) {
                             <Link className="button" href={applicationHref(row.id, candidateId)}><Icon name="arrow" size={14} />Open & update</Link>
                           </article>
                         );
-                      }) : <p className="kanban-empty">No applications on this page</p>}
+                      }) : <p className="kanban-empty">No applications in this status on this page</p>}
                     </section>
                   );
                 })}
