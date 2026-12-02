@@ -46,6 +46,7 @@ test("create an application, record progress, and verify dashboard", async ({
 
     await page.goto(`/applications?candidate_id=${candidate.id}`);
     await page.getByRole("button", { name: "Board", exact: true }).click();
+    await expect(page.locator(".pagination")).toBeVisible();
     await expect(page.locator(".kanban-column")).toHaveCount(7);
     await page.getByRole("button", { name: "Table", exact: true }).click();
     await page
