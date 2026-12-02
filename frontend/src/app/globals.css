@@ -857,3 +857,73 @@ dialog[open] {
     flex-direction: column;
   }
 }
+
+
+/* UI optimization: calmer SaaS surfaces, clearer focus and compact filters */
+:root {
+  --ink: #172c37;
+  --muted: #647983;
+  --line: #e1e9e8;
+  --teal: #087f72;
+  --nav: #102b32;
+  --bg: #f5f8f7;
+}
+body { background: var(--bg); letter-spacing: -.01em; }
+.sidebar { background: linear-gradient(180deg,#102b32 0%,#163b40 100%); box-shadow: 8px 0 28px #102b320c; }
+.brand-mark { border-radius: 12px; box-shadow: 0 8px 20px #43b7a045; }
+nav { gap: 4px; }
+nav a { min-height: 44px; display:flex; align-items:center; transition: background .16s ease,color .16s ease; }
+nav a.active { background:#24504f; border-left:3px solid #68d4bc; }
+.topbar { height:72px; position:sticky; top:0; z-index:20; box-shadow:0 4px 18px #18383b08; }
+main { padding-top:32px; }
+h1 { letter-spacing:-1.1px; }
+.panel,.metric { border-radius:14px; box-shadow:0 4px 16px #17373907; }
+.panel-head { padding:22px 24px 17px; }
+.filters { padding:14px 20px 18px; gap:10px; background:#fff; }
+.filters label { font-size:.78rem; }
+.filters input,.filters select { min-height:40px; }
+.filters button { min-height:40px; }
+.preset-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:15px 20px 0; color:var(--muted); font-size:.78rem; }
+.preset { padding:6px 11px; border-radius:999px; color:#176f66; border-color:#cde4de; background:#f5fbf9; font-size:.78rem; }
+.preset:hover { background:#e7f5f1; }
+.filter-separator { margin-left:auto; }
+.metric { padding:21px 23px; transition:transform .16s ease,box-shadow .16s ease; }
+.metric:hover { transform:translateY(-2px); box-shadow:0 10px 24px #17373912; }
+.metric:first-child { background:linear-gradient(145deg,#124a4a,#0d7267); }
+.metric-value { font-variant-numeric:tabular-nums; }
+.insight-strip { display:grid; grid-template-columns:auto minmax(180px,1fr) auto auto; align-items:center; gap:16px; padding:17px 20px; margin:0 0 22px; border:1px solid #cfe6df; border-radius:14px; background:linear-gradient(110deg,#effaf6,#fff 72%); color:var(--ink); }
+.insight-icon { width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d8f1e8;color:#087f72;font-size:1.15rem; }
+.insight-strip strong { font-size:.87rem; }
+.insight-strip p { margin:3px 0 0;color:var(--muted);font-size:.78rem; }
+.insight-stat { border-left:1px solid #dbeae5;padding-left:16px; }
+.insight-stat span { display:block;font-size:.72rem;color:var(--muted); }
+.insight-stat strong { display:block;margin-top:3px;font-size:1.05rem; }
+.chart-container { height:260px; }
+button,.button,input,select { transition:border-color .15s ease,background .15s ease,box-shadow .15s ease; }
+input:focus,select:focus,textarea:focus { border-color:#64b9aa;box-shadow:0 0 0 3px #64b9aa22;outline:none; }
+@media (max-width: 760px) {
+  .workspace { display:block; }
+  .sidebar { position:sticky; top:0; z-index:30; width:100%; height:auto; padding:10px 12px; }
+  .brand { margin:0 4px 10px; font-size:1rem; }
+  .brand-mark { width:34px;height:34px;font-size:1.25rem; }
+  nav { flex-direction:row; overflow-x:auto; gap:4px; padding-bottom:2px; }
+  nav a { flex:0 0 auto; padding:8px 10px; font-size:.78rem; min-height:38px; }
+  nav a.active { border-left:0;border-bottom:2px solid #68d4bc;padding-left:10px; }
+  .sidebar-foot { display:none; }
+  .main-shell { display:block; }
+  .topbar { padding:10px 15px;height:auto;min-height:64px; }
+  .candidate-switch { gap:6px;font-size:.75rem; }
+  .candidate-switch select { width:150px; }
+  main { padding:22px 14px 40px; }
+  .page-heading { align-items:flex-start;flex-direction:column; }
+  .metrics { gap:10px; }
+  .metric { padding:16px; }
+  .metric-value { font-size:1.65rem; }
+  .insight-strip { grid-template-columns:auto 1fr; }
+  .insight-stat { border-left:0;padding-left:50px; }
+  .filter-separator { margin-left:0;flex-basis:100%; }
+  .chart-container { height:230px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important;transition:none!important; }
+}
