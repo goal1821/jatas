@@ -75,6 +75,15 @@ export default function DashboardPage() {
       : null,
     revision,
   );
+  function setTrendPreset(days: number) {
+    const next = new URLSearchParams(params.toString());
+    const presetEnd = today();
+    const presetStartDate = new Date(`${presetEnd}T00:00:00Z`);
+    presetStartDate.setUTCDate(presetStartDate.getUTCDate() - days + 1);
+    next.set("trend_start", presetStartDate.toISOString().slice(0, 10));
+    next.set("trend_end", presetEnd);
+    router.replace(`/dashboard?${next}`);
+  }
   const selected = candidates.find((candidate) => candidate.id === candidateId);
   const formatRate = (value: number | null | undefined) =>
     value == null ? "—" : `${(value * 100).toFixed(1)}%`;
@@ -97,6 +106,15 @@ export default function DashboardPage() {
         </Link>
       </PageHeading>
       <section className="panel">
+        <div className="preset-bar" aria-label="Trend date presets">
+          <span>Trend window</span>
+          {[30, 90, 365].map((days) => (
+            <button key={days} type="button" className="preset" onClick={() => setTrendPreset(days)}>
+              {days === 365 ? "12 months" : `Last ${days} days`}
+            </button>
+          ))}
+          <span className="filter-separator">Trend dates control activity; cohort filters below control the application snapshot.</span>
+        </div>
         <form
           key={params.toString()}
           className="filters"
@@ -195,6 +213,15 @@ export default function DashboardPage() {
               </article>
             ))}
           </div>
+          <section className="insight-strip" aria-label="Application insights">
+            <div className="insight-icon" aria-hidden="true">✦</div>
+            <div>
+              <strong>Search snapshot</strong>
+              <p>{data.summary.submitted_count} submitted applications in this cohort; trend activity spans {start} to {end}.</p>
+            </div>
+            <div className="insight-stat"><span>Interview conversion</span><strong>{formatRate(data.rates.interview_rate.value)}</strong></div>
+            <div className="insight-stat"><span>Offer conversion</span><strong>{formatRate(data.rates.offer_rate.value)}</strong></div>
+          </section>
           <div className="chart-grid">
             <section className="panel">
               <div className="panel-head">
