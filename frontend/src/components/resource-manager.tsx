@@ -81,7 +81,8 @@ export function ResourceManager({ resource }: { resource: string }) {
   const [revision, setRevision] = useState(0);
   const [editing, setEditing] = useState<Row | "new" | null>(() => search.get("new") === "1" ? "new" : null);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);\n  const [view, setView] = useState<"table" | "board">("table");
+  const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<"table" | "board">("table");
   const request = new URLSearchParams();
   for (const key of [
     "q",
