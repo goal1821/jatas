@@ -130,7 +130,16 @@ export default function DashboardPage() {
             event.preventDefault();
             const next = new URLSearchParams(params.toString());
             for (const [key, value] of new FormData(event.currentTarget)) {
-              if (value) next.set(key, String(value));
+              const text = String(value);
+              const isDateFilter = [
+                "created_from",
+                "created_to",
+                "trend_start",
+                "trend_end",
+              ].includes(key);
+              const safeValue =
+                isDateFilter && text > currentDate ? currentDate : text;
+              if (safeValue) next.set(key, safeValue);
               else next.delete(key);
             }
             router.replace(`/dashboard?${next}`);
@@ -141,6 +150,11 @@ export default function DashboardPage() {
             <input
               type="date"
               name="created_from"
+              onChange={(event) => {
+                if (event.currentTarget.value > currentDate) {
+                  event.currentTarget.value = currentDate;
+                }
+              }}
               max={currentDate}
               defaultValue={boundedCreatedFrom}
             />
@@ -150,6 +164,11 @@ export default function DashboardPage() {
             <input
               type="date"
               name="created_to"
+              onChange={(event) => {
+                if (event.currentTarget.value > currentDate) {
+                  event.currentTarget.value = currentDate;
+                }
+              }}
               max={currentDate}
               defaultValue={boundedCreatedTo}
             />
@@ -164,6 +183,11 @@ export default function DashboardPage() {
               type="date"
               required
               name="trend_start"
+              onChange={(event) => {
+                if (event.currentTarget.value > currentDate) {
+                  event.currentTarget.value = currentDate;
+                }
+              }}
               max={currentDate}
               defaultValue={start}
             />
@@ -174,6 +198,11 @@ export default function DashboardPage() {
               type="date"
               required
               name="trend_end"
+              onChange={(event) => {
+                if (event.currentTarget.value > currentDate) {
+                  event.currentTarget.value = currentDate;
+                }
+              }}
               max={currentDate}
               defaultValue={end}
             />
