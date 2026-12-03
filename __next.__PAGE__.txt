@@ -1,15 +1,15 @@
 1:"$Sreact.fragment"
 2:"$Sreact.suspense"
 3:"static/chunks/852-5e7fa4b27fdbe891.js"
-4:"static/chunks/app/layout-daffe746e686d881.js"
+4:"static/chunks/app/layout-c9c501728d48731e.js"
 5:"WorkspaceProvider"
 6:I[1037,["852","$3","177","$4"],"$5"]
 7:I[1133,[],""]
 8:I[4297,[],""]
 c:I[1076,[],"ClientPageRoot"]
 d:"static/chunks/190-d6571f9dd26737f2.js"
-e:"static/chunks/863-d7769fa511767956.js"
-f:"static/chunks/23-076556435a8d5d92.js"
+e:"static/chunks/863-50a2dff8ede0ca97.js"
+f:"static/chunks/23-cd0c34e46c7444bc.js"
 10:"static/chunks/app/page-47e6d8006e18c34f.js"
 11:I[2269,["852","$3","190","$d","863","$e","23","$f","974","$10"],"default"]
 14:I[1872,[],"OutletBoundary"]
@@ -17,10 +17,10 @@ f:"static/chunks/23-076556435a8d5d92.js"
 18:I[1872,[],"$17"]
 19:"MetadataBoundary"
 1a:I[1872,[],"$19"]
-:HL["/jatas/_next/static/css/203b01347070cde6.css","style"]
+:HL["/jatas/_next/static/css/d92682943ffd358b.css","style"]
 a:X
 b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Lc",null,{"Component":"$11","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@12","$@13"]}}],null,["$","$L14",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$a"}}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/jatas/_next/static/css/203b01347070cde6.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$2",null,{"fallback":["$","div",null,{"className":"loading-screen","children":"Opening workspace…"}],"children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"JATAS · Application workspace"}],["$","meta","1",{"name":"description","content":"Track applications, interviews and offers with a clear view of your job search."}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$a"}},"a":"$@1c","u":"$@1d","b":"MkuhL1AovzEcnBbIHXkKx"}
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/jatas/_next/static/css/d92682943ffd358b.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$2",null,{"fallback":["$","div",null,{"className":"loading-screen","children":"Opening workspace…"}],"children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"JATAS · Application workspace"}],["$","meta","1",{"name":"description","content":"Track applications, interviews and offers with a clear view of your job search."}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$a"}},"a":"$@1c","u":"$@1d","b":"7ljSY5n2lf-AFdHoBhUcA"}
 12:{}
 13:"$b:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 15:null

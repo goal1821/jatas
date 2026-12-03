@@ -1,4 +1,4 @@
-:HL["/jatas/_next/static/css/203b01347070cde6.css","style"]
+:HL["/jatas/_next/static/css/d92682943ffd358b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"dashboard","h":96,"c":"$Q2"}]]
-0:{"b":"MkuhL1AovzEcnBbIHXkKx","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7ljSY5n2lf-AFdHoBhUcA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
