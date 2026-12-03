@@ -2,3 +2,8 @@ node_modules
 .next
 playwright-report
 test-results
+
+public-demo/.next
+public-demo/out
+public-demo/test-results
+*.tsbuildinfo

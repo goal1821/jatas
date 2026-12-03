@@ -1,0 +1,110 @@
+name: Verify job seeker UI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/verify-ui.yml"
+      - "frontend/**"
+      - "compose.ui-e2e.yaml"
+      - "compose.yaml"
+      - "README.md"
+  pull_request:
+    paths: ["frontend/**", "compose*.yaml", ".github/workflows/verify-ui.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+        working-directory: frontend
+      - name: Typecheck and build the database-connected frontend
+        run: npm run typecheck && npm run build
+        working-directory: frontend
+      - name: Build the public demo
+        run: npm run build:pages
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_BASE_PATH: /jatas
+      - name: Serve the public demo
+        run: |
+          mkdir -p browser-root/jatas
+          cp -a frontend/public-demo/out/. browser-root/jatas/
+          python3 -m http.server 8865 --directory browser-root >/tmp/jatas-ui-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8865/jatas/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/jatas-ui-http.log
+          exit 1
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Run public demo E2E
+        run: npm run test:pages
+        working-directory: frontend
+        env:
+          PAGES_BASE_PATH: /jatas
+      - name: Upload browser evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-demo-test-results
+          path: frontend/test-results/
+          if-no-files-found: ignore
+
+  verify-full-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROJECT_NAME: jatas-ui-e2e-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create isolated demo database configuration
+        run: |
+          cat > .env <<'EOF'
+          POSTGRES_USER=jatas
+          POSTGRES_PASSWORD=jatas_e2e_only
+          POSTGRES_DB=jatas
+          DB_HOST_PORT=65432
+          API_HOST_PORT=18000
+          WEB_HOST_PORT=13000
+          DATABASE_URL=postgresql+psycopg://jatas:jatas_e2e_only@db:5432/jatas
+          TEST_DATABASE_URL=postgresql+psycopg://jatas:jatas_e2e_only@db:5432/jatas_test
+          BENCHMARK_DATABASE_URL=postgresql+psycopg://jatas:jatas_e2e_only@db:5432/jatas_benchmark
+          BENCHMARK_API_URL=http://api-benchmark:8000
+          API_INTERNAL_URL=http://api:8000
+          DISPLAY_TIMEZONE=Asia/Hong_Kong
+          EVALUATION_DIR=/evaluation
+          LOG_LEVEL=INFO
+          EOF
+      - name: Start an isolated PostgreSQL volume and migrate
+        run: |
+          docker compose -p "$PROJECT_NAME" -f compose.yaml -f compose.ui-e2e.yaml up -d db
+          docker compose -p "$PROJECT_NAME" -f compose.yaml -f compose.ui-e2e.yaml run --rm migrate
+      - name: Seed the isolated demo database
+        run: docker compose -p "$PROJECT_NAME" -f compose.yaml -f compose.ui-e2e.yaml run --rm seed --profile demo --seed 42
+      - name: Start API and production frontend
+        run: docker compose -p "$PROJECT_NAME" -f compose.yaml -f compose.ui-e2e.yaml up -d --build api web
+      - name: Run full-stack Playwright E2E
+        run: docker compose -p "$PROJECT_NAME" -f compose.yaml -f compose.ui-e2e.yaml exec -T web npm run test:e2e
+      - name: Remove isolated test containers and database volume
+        if: always()
+        run: docker compose -p "$PROJECT_NAME" -f compose.yaml -f compose.ui-e2e.yaml down --volumes --remove-orphans
+

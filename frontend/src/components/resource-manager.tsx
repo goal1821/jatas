@@ -15,11 +15,6 @@ import {
 } from "./workspace";
 
 const fields: Record<string, Field[]> = {
-  candidates: [
-    { key: "full_name", label: "Full name", required: true },
-    { key: "email", label: "Email", type: "email", required: true },
-    { key: "undergraduate_major", label: "Undergraduate major" },
-  ],
   companies: [
     { key: "name", label: "Company name", required: true },
     { key: "industry", label: "Industry" },
@@ -74,15 +69,10 @@ const info: Record<string, [string, string, string]> = {
     "Save the roles you want to explore and apply for.",
     "Add job",
   ],
-  candidates: [
-    "Candidates",
-    "Manage profiles and choose whose job search to explore.",
-    "Add candidate",
-  ],
 };
 
-export function ResourceManager({ resource }: { resource: string }) {
-  const { candidateId, selectCandidate, refreshCandidates } = useWorkspace();
+export function ResourceManager({ resource }: { resource: "applications" | "jobs" | "companies" }) {
+  const { candidateId, refreshProfile } = useWorkspace();
   const search = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -150,7 +140,7 @@ export function ResourceManager({ resource }: { resource: string }) {
         method: "DELETE",
       });
       setRevision((value) => value + 1);
-      refreshCandidates();
+      refreshProfile();
       setSuccess("Record deleted successfully.");
     } catch (error) {
       setError((error as Error).message);
@@ -243,7 +233,7 @@ export function ResourceManager({ resource }: { resource: string }) {
                 </select>
               </label>
               <label>
-                Created from
+                Application created date — from
                 <input
                   type="date"
                   name="created_from"
@@ -251,7 +241,7 @@ export function ResourceManager({ resource }: { resource: string }) {
                 />
               </label>
               <label>
-                Created to
+                Application created date — to
                 <input
                   type="date"
                   name="created_to"
@@ -302,18 +292,14 @@ export function ResourceManager({ resource }: { resource: string }) {
                     <th>
                       {resource === "applications"
                         ? "Opportunity"
-                        : resource === "candidates"
-                          ? "Candidate"
-                          : resource === "jobs"
+                        : resource === "jobs"
                             ? "Role"
                             : "Company"}
                     </th>
                     <th>
                       {resource === "applications"
                         ? "Status"
-                        : resource === "candidates"
-                          ? "Email"
-                          : resource === "jobs"
+                        : resource === "jobs"
                             ? "Company"
                             : "Industry"}
                     </th>
@@ -352,8 +338,6 @@ export function ResourceManager({ resource }: { resource: string }) {
                         <td>
                           {resource === "applications" ? (
                             <StatusBadge status={String(row.status)} />
-                          ) : resource === "candidates" ? (
-                            String(row.email)
                           ) : resource === "jobs" ? (
                             company?.name
                           ) : (
@@ -377,13 +361,6 @@ export function ResourceManager({ resource }: { resource: string }) {
                                 onClick={() => apply(row)}
                               >
                                 Apply
-                              </button>
-                            )}
-                            {resource === "candidates" && (
-                              <button onClick={() => selectCandidate(row.id)}>
-                                {candidateId === row.id
-                                  ? "Selected"
-                                  : "Use candidate"}
                               </button>
                             )}
                             {resource === "applications" ? (
@@ -462,7 +439,7 @@ export function ResourceManager({ resource }: { resource: string }) {
           <div className="empty">
             <h2>
               {resource === "applications" && !candidateId
-                ? "Choose a candidate to get started"
+                ? "Set up your profile to get started"
                 : "No matching records"}
             </h2>
             <p>
@@ -470,6 +447,7 @@ export function ResourceManager({ resource }: { resource: string }) {
                 ? "Create an application or adjust your filters."
                 : "Add your first record or try a different search."}
             </p>
+            {resource === "applications" && !candidateId && <Link className="button primary" href="/profile">Create my profile</Link>}
           </div>
         )}
       </section>
@@ -513,7 +491,7 @@ export function ResourceManager({ resource }: { resource: string }) {
               },
             );
             setRevision((value) => value + 1);
-            refreshCandidates();
+            refreshProfile();
             setSuccess(editing === "new" ? "Record created successfully." : "Changes saved successfully.");
             if (resource === "applications")
               router.push(createdApplicationHref(result.id, candidateId));

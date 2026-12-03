@@ -1,4 +1,2 @@
-import { ResourceManager } from "@/components/resource-manager";
-export default function Candidates() {
-  return <ResourceManager resource="candidates" />;
-}
+// Keep old bookmarks working without exposing a directory of other profiles.
+export { default } from "../profile/page";

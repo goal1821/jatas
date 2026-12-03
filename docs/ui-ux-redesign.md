@@ -1,6 +1,6 @@
 # JATAS UI/UX 优化说明
 
-本说明对比 Fork 的 `main` 基线与 `ui-optimization` 独立实验分支，归纳这次前端体验调整的变化与收益。目标是让求职者更快看清申请全貌、定位下一步操作，同时保留项目现有的数据和业务规则。
+初版 UI 优化由 [winne-wang0505/ui-optimization](https://github.com/winne-wang0505/jatas/tree/ui-optimization) 提供。本说明记录其设计及 2026-12-03 集成到 goal1821/jatas 的调整。目标是让求职者更快看清申请全貌、定位下一步操作，同时保留项目现有的数据和业务规则。
 
 ## 变化一览
 
@@ -35,7 +35,7 @@
 - 不更换 KPI 定义、统计口径或性能评估代码；Dashboard KPI 仍来自原 API。
 - Kanban 状态来源于现有七种申请状态，合法状态变更由现有 API / Demo Adapter 执行。
 - 完整版继续使用 Docker PostgreSQL；Public Demo 使用独立模拟数据并保留 Reset Demo。
-- 独立预览发布在个人 Fork 的 Pages 子路径，不覆盖个人 Fork 根站或上游小组站点。
+- 正式页面发布到 goal1821/jatas 的 Pages 根路径；个人 Fork 预览保留为原设计来源。
 
 ## 修改文件
 
@@ -49,7 +49,7 @@
 - `frontend/src/lib/api.ts)：对日期边界的处理。
 - `frontend/e2e/application.spec.ts)、`frontend/public-demo/e2e/demo.spec.ts)：全栈与公开演示回归用例。
 - `frontend/public-demo/e2e/ui-comparison.spec.ts)：优化前后桌面与移动视口截图。
-- `.github/workflows/deploy-ui-preview.yml)：独立预览构建、两类 E2E 和截图产物。
+- `.github/workflows/verify-ui.yml`：正式仓库的构建和两类 E2E 检查。
 - `compose.yaml`、`compose.ui-e2e.yaml`：为全栈 UI 测试提供独立端口和数据库卷。
 - `README.md`：新功能、运行方式和测试说明。
 - `docs/ui-ux-redesign.md`：本说明文档。
@@ -72,4 +72,11 @@
 - [个人 Fork 的 ui-optimization 分支](https://github.com/winne-wang0505/jatas/tree/ui-optimization)
 - [与个人 Fork main 的文件差异](https://github.com/winne-wang0505/jatas/compare/main...ui-optimization)
 
-本分支用于独立 UI 实验；是否合并或进一步发布仍由项目维护者决定。
+## 求职者视角集成
+
+- 正式源码为 [goal1821/jatas](https://github.com/goal1821/jatas)，页面为 [公开演示](https://goal1821.github.io/jatas/)。
+- 移除顶部 Candidate 切换器和 Candidates 管理列表，改为 My profile 与姓名入口；可以创建或更新自己的资料。
+- 数据库仍以 Candidate 表和 candidate_id 表达求职者与申请的归属，API Contract 与数据库 Schema 未改变。本机原型未新增登录认证。
+- Created 统一改为 Application created date，Trend 统一改为 Submission date，说明两组筛选的叠加关系。
+- 保留 KPI、看板、真实阶段历史、Toast、Skeleton 和响应式设计。
+- 正式仓库 CI 验证当前分支，移除依赖个人 Fork 分支与 /preview 的发布逻辑。Pages 仍由 gh-pages 分支提供。

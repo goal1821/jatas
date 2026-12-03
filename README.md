@@ -1,8 +1,8 @@
 # JATAS
 
-Job Application Tracking and Analytics System 是一个以 PostgreSQL 为中心的全栈求职申请管理系统，支持候选人、公司、职位、申请、面试、Offer 和仪表盘分析。
+Job Application Tracking and Analytics System 是一个以 PostgreSQL 为中心的全栈求职申请管理系统，面向求职者，支持个人资料、公司、职位、申请、面试、Offer 和仪表盘分析。
 
-项目源码与本次独立 UI/UX 优化分支位于[个人 Fork](https://github.com/winne-wang0505/jatas/tree/ui-optimization)。当前独立预览为 [JATAS UI 优化演示](https://winne-wang0505.github.io/jatas/preview/)，原始小组仓库与其 Pages 站点不由此分支部署或覆盖。
+公开源码位于 [goal1821/jatas](https://github.com/goal1821/jatas)，在线体验为 [JATAS](https://goal1821.github.io/jatas/)。新版 UI 整合了 [winne-wang0505 的 UI 优化分支](https://github.com/winne-wang0505/jatas/tree/ui-optimization)，并按求职者视角调整个人资料与日期筛选。
 
 预览使用浏览器内合成数据，每位访问者的数据保存在本机浏览器；顶部可通过 Reset demo 恢复样例。完整 PostgreSQL 版本按下文 Docker 步骤运行。
 
@@ -21,7 +21,7 @@ docker compose run --rm seed --profile demo --seed 42
 docker compose up -d api web
 ```
 
-页面入口为 [本机应用](http://127.0.0.1:3000)，后端文档为 [Swagger UI](http://127.0.0.1:8000/docs)。首次运行导入 3 位候选人、12 家公司、60 个职位和 120 份合成申请。页面上方切换候选人，侧栏进入各管理页面。
+页面入口为 [本机应用](http://127.0.0.1:3000)，后端文档为 [Swagger UI](http://127.0.0.1:8000/docs)。首次运行导入 3 位候选人、12 家公司、60 个职位和 120 份合成申请。页面默认载入一个演示档案，通过 My profile 查看和编辑自己的资料；侧栏提供申请、职位和公司入口。界面不提供候选人名录或任意切换器。
 
 系统用于可信本机环境，Compose 将网页和 API 端口绑定到回环地址。数据库默认通过 Compose 内部网络访问。数据库凭据在 `.env` 中配置，示例凭据用于本地开发。
 
@@ -37,11 +37,11 @@ docker compose up -d api web
 
 ## 使用流程
 
-1. 在 Candidates 建立候选人，在 Companies 和 Job listings 维护公司与岗位。
+1. 在 My profile 建立或编辑自己的求职资料，在 Companies 和 Job listings 保存公司与岗位。
 2. 在 Applications 点击 New application，搜索职位并建立 Draft；用 Table / Board 切换浏览方式。
 3. 进入申请详情，通过 Update status 选择服务端允许的下一状态。
 4. 添加多轮面试或 Offer，详情中的 Recorded progress / Timeline 显示已保存的历史记录。
-5. 在 Overview 使用趋势日期快捷项和 cohort 高级筛选查看 KPI、转化率、趋势及阶段耗时。
+5. 在 Overview 使用 Submission date 查看首次投递趋势；可选的 Application created date 筛选整批申请，影响 KPI 与趋势图。两组日期同时设置时叠加生效。
 
 Application 与 Candidate、Job 的组合唯一。Offer、Rejected、Withdrawn 为申请终态。Offer 的接受、拒绝或过期在 Offer 详情记录。删除面试和 Offer 详情保留阶段历史，删除申请会级联删除该申请的子记录。
 
@@ -90,9 +90,9 @@ docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml run --rm
 docker compose -p jatas-ui-check -f compose.yaml -f compose.ui-e2e.yaml down --volumes --remove-orphans
 ```
 
-公开演示回归由 GitHub Actions 在 Fork 的 `main` + `ui-optimization` 静态站点副本中运行；完整数据库 E2E 使用 Compose 项目 `jatas-ui-e2e-<run_id>`、65432/18000/13000 端口和独立卷。
+[Verify job seeker UI 工作流](https://github.com/goal1821/jatas/actions/workflows/verify-ui.yml) 对 main 和 PR 执行类型检查、两种生产构建、公开演示 E2E 与 PostgreSQL 全栈 E2E。完整数据库 E2E 使用独立的 Compose 项目、65432/18000/13000 端口和数据库卷。
 
-Playwright 使用运行中的 web 和 api，创建独立候选人和岗位验证生命周期，结束后清理本次创建的记录。测试镜像已包含 Chromium。PostgreSQL 测试每例清理 `jatas_test`，测试连接串必须指向该数据库。个人 Fork 的 [Deploy isolated UI preview 工作流](https://github.com/winne-wang0505/jatas/actions/workflows/deploy-ui-preview.yml) 会执行预览构建、公开演示 E2E 和全栈 E2E，并上传优化前（Fork main）/优化后（ui-optimization）的桌面与移动端截图对比 artifact。
+Playwright 使用运行中的 web 和 api，创建独立求职者档案和岗位验证生命周期，结束后清理本次创建的记录。公开演示测试使用独立浏览器，验证个人资料保存、Table/Board、投递、面试、Offer 和统计增量。PostgreSQL 测试每例清理 jatas_test，测试连接串必须指向该数据库。
 
 黄金样例可在测试库重建后导入。
 
@@ -154,7 +154,7 @@ npm run dev
 NEXT_PUBLIC_BASE_PATH=/jatas npm run build:pages
 ```
 
-输出在 `frontend/public-demo/out`。个人 Fork 的 `ui-optimization` 分支由 `.github/workflows/deploy-ui-preview.yml` 单独构建：Fork `main` 内容放在个人 Pages 站点根路径，优化版放在 `/preview/`；Workflow 只发布个人 Fork 的 Pages，不会更改上游仓库或其线上页面。在线演示详情使用 `/application/?id=...`，完整版本继续支持 `/applications/{id}`。
+输出在 `frontend/public-demo/out`。将完整输出（包含 `.nojekyll`）发布到 gh-pages 分支根目录，GitHub Pages 继续使用该分支。CI 负责验证代码，不直接覆盖发布分支。在线演示详情使用 `/application/?id=...`，完整版本继续支持 `/applications/{id}`。
 
 本地测试将 TEST_DATABASE_URL 设为回环地址 55432 的 jatas_test，实验同理配置 BENCHMARK_DATABASE_URL 与 BENCHMARK_API_URL。前端默认将 API 转发到 127.0.0.1:8000。修改 API 后，从 backend 导出 OpenAPI 并重新生成类型。
 
@@ -169,3 +169,9 @@ npm run generate:api
 通过 `docker compose logs api`、`docker compose logs web` 和 `docker compose ps` 查看状态。ready 检查确认数据库连接与迁移版本，API 错误携带 request_id，便于关联服务端日志。409 版本冲突可在表单内加载最新值并检查输入后再次保存。
 
 性能结果受硬件、Docker 配额、缓存和并发影响，报告需同时引用原始数据与环境记录。最终提交还需按课程要求上传仓库、录制 5–8 分钟视频，并在 `XXXX-report.pdf` 中填写交付链接。
+
+## 个人资料与数据归属
+
+Candidate 是数据库中求职者档案的实体名称，界面统一呈现为 My profile。页面通过已有的 candidate_id 关联自己的申请；旧 /candidates 书签显示个人资料，不展示人员列表。空数据库提供 Create profile，已有演示数据默认载入一个样例档案。
+
+当前 PostgreSQL 版仍是可信本机课程原型，未实现登录认证或服务端按账户授权；URL 中的 candidate_id 是工作区引用，不能作为安全隔离。公开 Pages 的操作只保存到访问者自己的浏览器。面向真实多用户部署时需增加认证与服务端所有权校验。

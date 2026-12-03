@@ -45,7 +45,7 @@ const colors = [
 ];
 
 export default function DashboardPage() {
-  const { candidateId, candidates } = useWorkspace();
+  const { candidateId, profile, profileLoading } = useWorkspace();
   const params = useSearchParams();
   const router = useRouter();
   const [revision, setRevision] = useState(0);
@@ -93,7 +93,6 @@ export default function DashboardPage() {
     next.set("trend_end", presetEnd);
     router.replace(`/dashboard?${next}`);
   }
-  const selected = candidates.find((candidate) => candidate.id === candidateId);
   const formatRate = (value: number | null | undefined) =>
     value == null ? "—" : `${(value * 100).toFixed(1)}%`;
   const label = (value: string) => value.slice(5);
@@ -102,14 +101,14 @@ export default function DashboardPage() {
       <PageHeading
         title="Your search, at a glance"
         description={
-          selected
-            ? `Explore ${selected.full_name}'s application progress.`
-            : "Choose a candidate to explore their progress."
+          profile
+            ? "Track your applications and plan your next step."
+            : "Your job search, organized in one place."
         }
       >
         <Link
           className="button primary"
-          href={`/applications?candidate_id=${candidateId}&new=1`}
+          href={candidateId ? `/applications?candidate_id=${candidateId}&new=1` : "/profile"}
         >
           <Icon name="plus" size={16} /> New application
         </Link>
@@ -155,14 +154,14 @@ export default function DashboardPage() {
         </div>
       )}
       <section className="panel">
-        <div className="preset-bar" aria-label="Trend date presets">
-          <span>Trend window</span>
+        <div className="preset-bar" aria-label="Submission date presets">
+          <span>Submission date</span>
           {[30, 90, 365].map((days) => (
             <button key={days} type="button" className="preset" onClick={() => setTrendPreset(days)}>
               {days === 365 ? "12 months" : `Last ${days} days`}
             </button>
           ))}
-          <span className="filter-separator">Trend dates control activity; cohort filters below control the application snapshot.</span>
+          <span className="filter-separator">Submission dates control the activity chart. Application created dates and company filter all insights, including that chart.</span>
         </div>
         <form
           key={params.toString()}
@@ -187,7 +186,7 @@ export default function DashboardPage() {
           }}
         >
           <label>
-            Created from
+            Application created date — from
             <input
               type="date"
               name="created_from"
@@ -201,7 +200,7 @@ export default function DashboardPage() {
             />
           </label>
           <label>
-            Created to
+            Application created date — to
             <input
               type="date"
               name="created_to"
@@ -219,7 +218,7 @@ export default function DashboardPage() {
             <CompanyFilter initialValue={params.get("company_id") || ""} />
           </label>
           <label>
-            Trend from
+            Submission date — from
             <input
               type="date"
               required
@@ -234,7 +233,7 @@ export default function DashboardPage() {
             />
           </label>
           <label>
-            Trend to
+            Submission date — to
             <input
               type="date"
               required
@@ -262,12 +261,12 @@ export default function DashboardPage() {
           Refreshing dashboard data…
         </div>
       )}
-      {!candidateId && (
+      {!candidateId && !profileLoading && (
         <div className="panel empty">
-          <h2>Start with a candidate profile</h2>
+          <h2>Start with your profile</h2>
           <p>Your application insights will appear here.</p>
-          <Link className="button primary" href="/candidates">
-            Manage candidates
+          <Link className="button primary" href="/profile">
+            Create my profile
           </Link>
         </div>
       )}
@@ -277,7 +276,7 @@ export default function DashboardPage() {
             <div className="insight-icon" aria-hidden="true"><Icon name="sparkles" size={18} /></div>
             <div>
               <strong>Search snapshot</strong>
-              <p>{data.summary.submitted_count} submitted applications in this cohort; trend activity spans {start} to {end}.</p>
+              <p>{data.summary.submitted_count} submitted applications in your selected group; submission activity spans {start} to {end}.</p>
             </div>
             <div className="insight-stat"><span>Interview conversion</span><strong>{formatRate(data.rates.interview_rate.value)}</strong></div>
             <div className="insight-stat"><span>Offer conversion</span><strong>{formatRate(data.rates.offer_rate.value)}</strong></div>
@@ -498,7 +497,7 @@ export default function DashboardPage() {
             <div className="panel-head">
               <div>
                 <h2>Recently updated</h2>
-                <p>Latest activity across this candidate’s applications</p>
+                <p>Latest updates to your applications</p>
               </div>
               <Link
                 className="text-link"

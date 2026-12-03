@@ -38,13 +38,17 @@ test("create an application, record progress, and verify dashboard", async ({
     await page.goto(
       `/dashboard?candidate_id=${candidate.id}&created_from=2999-12-31&created_to=2999-12-31`,
     );
-    const createdFrom = page.getByLabel("Created from", { exact: true });
+    const createdFrom = page.getByLabel("Application created date — from", { exact: true });
     await expect(createdFrom).toHaveAttribute("max", currentDate);
     await expect(createdFrom).toHaveValue(currentDate);
     await createdFrom.fill("2999-12-31");
     await expect(createdFrom).toHaveValue(currentDate);
 
-    await page.goto(`/applications?candidate_id=${candidate.id}`);
+    await page.getByRole("link", { name: "My profile", exact: true }).click();
+    await expect(page.getByRole("heading", { name: label, exact: true })).toBeVisible();
+    await expect(page.getByLabel("Current candidate", { exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Candidates", exact: true })).toHaveCount(0);
+    await page.getByRole("link", { name: "Applications", exact: true }).click();
     await page.getByRole("button", { name: "Board", exact: true }).click();
     await expect(page.locator(".kanban-wrap")).toBeVisible();
     await expect(page.locator(".kanban-column")).toHaveCount(7);

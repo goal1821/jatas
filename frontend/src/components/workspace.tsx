@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   createContext,
   useContext,
@@ -11,7 +11,6 @@ import {
 } from "react";
 import {
   api,
-  ApiError,
   isPublicDemo,
   type Candidate,
   type Page,
@@ -19,9 +18,9 @@ import {
 
 type Workspace = {
   candidateId: string;
-  candidates: Candidate[];
-  selectCandidate: (id: string) => void;
-  refreshCandidates: () => void;
+  profile: Candidate | null;
+  profileLoading: boolean;
+  refreshProfile: () => void;
 };
 const Context = createContext<Workspace | null>(null);
 
@@ -107,70 +106,51 @@ export function useRemote<T>(path: string | null, revision = 0) {
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const params = useSearchParams();
   const pathname = usePathname();
-  const router = useRouter();
   const [revision, setRevision] = useState(0);
-  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  const [profile, setProfile] = useState<Candidate | null>(null);
+  const [profileLoading, setProfileLoading] = useState(true);
   const [error, setError] = useState("");
-  const candidateId = params.get("candidate_id") || "";
+  // candidate_id is the existing local workspace reference, not authentication.
+  const requestedId = params.get("candidate_id") || "";
+  const candidateId = profile?.id || "";
   useEffect(() => {
     const controller = new AbortController();
+    setProfileLoading(true);
     const load = async () => {
-      const page = await api<Page<Candidate>>("/candidates?page_size=100", {
-        signal: controller.signal,
-      });
-      const rows = page.items;
-      let selectionMissing = false;
-      if (candidateId && !rows.some((row) => row.id === candidateId)) {
-        try {
-          const selected = await api<Candidate>(`/candidates/${candidateId}`, {
-            signal: controller.signal,
-          });
-          rows.unshift(selected);
-        } catch (error) {
-          if (error instanceof ApiError && error.status === 404)
-            selectionMissing = true;
-          else throw error;
-        }
-      }
-      setCandidates(rows);
+      const options = { signal: controller.signal };
+      const selected = requestedId
+        ? await api<Candidate>(`/candidates/${requestedId}`, options)
+        : (await api<Page<Candidate>>("/candidates?page_size=1", options)).items[0] || null;
+      if (controller.signal.aborted) return;
+      setProfile(selected);
       setError("");
-      if ((!candidateId && rows.length) || selectionMissing) {
-        const next = new URLSearchParams(params.toString());
-        if (rows.length) next.set("candidate_id", rows[0].id);
-        else next.delete("candidate_id");
-        router.replace(`${pathname}?${next}`);
-      }
     };
-    load().catch((error) => {
-      if (error.name !== "AbortError") setError(error.message);
-    });
+    load()
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          setProfile(null);
+          setError(error.message);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setProfileLoading(false);
+      });
     return () => controller.abort();
-  }, [candidateId, revision, pathname, params, router]);
-
-  function selectCandidate(id: string) {
-    const next = new URLSearchParams(params.toString());
-    next.set("candidate_id", id);
-    ["page", "q", "status", "company_id"].forEach((key) => next.delete(key));
-    const destination =
-      pathname.startsWith("/applications/") || pathname === "/application/"
-        ? "/applications"
-        : pathname;
-    router.push(`${destination}?${next}`);
-  }
+  }, [requestedId, revision]);
   const navigation: Array<[string, string, IconName]> = [
     ["/dashboard", "Overview", "overview"],
     ["/applications", "Applications", "applications"],
     ["/jobs", "Job listings", "jobs"],
     ["/companies", "Companies", "companies"],
-    ["/candidates", "Candidates", "candidates"],
+    ["/profile", "My profile", "candidates"],
   ];
   return (
     <Context.Provider
       value={{
         candidateId,
-        candidates,
-        selectCandidate,
-        refreshCandidates: () => setRevision((value) => value + 1),
+        profile,
+        profileLoading,
+        refreshProfile: () => setRevision((value) => value + 1),
       }}
     >
       <div className="workspace">
@@ -204,28 +184,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         <div className="main-shell">
           <header className="topbar">
             <span className="workspace-label">Job search workspace</span>
-            <label className="candidate-switch">
-              Candidate
-              <select
-                aria-label="Current candidate"
-                value={candidateId}
-                onChange={(event) => selectCandidate(event.target.value)}
-              >
-                <option value="">Select candidate</option>
-                {candidates.map((candidate) => (
-                  <option key={candidate.id} value={candidate.id}>
-                    {candidate.full_name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <Link className="profile-link" href={`/profile?candidate_id=${candidateId}`} aria-label="Open my profile">
+              <span className="profile-avatar" aria-hidden="true">{profile?.full_name?.charAt(0).toUpperCase() || "J"}</span>
+              <span>{profile?.full_name || (profileLoading ? "Loading profile…" : "Set up my profile")}</span>
+            </Link>
           </header>
           {isPublicDemo && (
             <div className="demo-notice">
               <span>Interactive demo · changes are saved in this browser</span>
               <div>
                 <a
-                  href="https://github.com/winne-wang0505/jatas/tree/ui-optimization"
+                  href="https://github.com/goal1821/jatas"
                   target="_blank"
                   rel="noreferrer"
                 >
