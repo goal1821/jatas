@@ -4,6 +4,8 @@ Job Application Tracking and Analytics System 是一个以 PostgreSQL 为中心�
 
 公开源码位于 [goal1821/jatas](https://github.com/goal1821/jatas)，在线体验为 [JATAS](https://goal1821.github.io/jatas/)。新版 UI 整合了 [winne-wang0505 的 UI 优化分支](https://github.com/winne-wang0505/jatas/tree/ui-optimization)，并按求职者视角调整个人资料与日期筛选。
 
+[观看项目演示视频](https://www.dropbox.com/scl/fi/ia3drr2uvjkj7r69fiuhw/JATAS-video.mp4?rlkey=qhp0s70cr3iwq74gdglmp4w58&st=87vqe9qq&dl=0)。
+
 预览使用浏览器内合成数据，每位访问者的数据保存在本机浏览器；顶部可通过 Reset demo 恢复样例。完整 PostgreSQL 版本按下文 Docker 步骤运行。
 
 前端使用 Next.js、React、TypeScript、Tailwind CSS 和 Recharts。后端使用 FastAPI、Pydantic、SQLAlchemy 与 Psycopg。数据库版本为 PostgreSQL 17，迁移由 Alembic 管理。
